@@ -1,0 +1,40 @@
+running egg_info
+writing ../../build/stretch_joint_reader/stretch_joint_reader.egg-info/PKG-INFO
+writing dependency_links to ../../build/stretch_joint_reader/stretch_joint_reader.egg-info/dependency_links.txt
+writing entry points to ../../build/stretch_joint_reader/stretch_joint_reader.egg-info/entry_points.txt
+writing requirements to ../../build/stretch_joint_reader/stretch_joint_reader.egg-info/requires.txt
+writing top-level names to ../../build/stretch_joint_reader/stretch_joint_reader.egg-info/top_level.txt
+reading manifest file '../../build/stretch_joint_reader/stretch_joint_reader.egg-info/SOURCES.txt'
+writing manifest file '../../build/stretch_joint_reader/stretch_joint_reader.egg-info/SOURCES.txt'
+running build
+running build_py
+copying stretch_joint_reader/cube_scanner.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/cube_contour.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/camera_test.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/run.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/cube_track.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/collect_frames.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+copying stretch_joint_reader/cube_approach.py -> /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader
+running install
+running install_lib
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/cube_scanner.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/cube_contour.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/camera_test.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/run.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/cube_track.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/collect_frames.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+copying /home/nileshthakur/ament_ws/build/stretch_joint_reader/build/lib/stretch_joint_reader/cube_approach.py -> /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/cube_scanner.py to cube_scanner.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/cube_contour.py to cube_contour.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/camera_test.py to camera_test.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/run.py to run.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/cube_track.py to cube_track.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/collect_frames.py to collect_frames.cpython-310.pyc
+byte-compiling /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader/cube_approach.py to cube_approach.cpython-310.pyc
+running install_data
+running install_egg_info
+removing '/home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/stretch_joint_reader/stretch_joint_reader.egg-info to /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/python3.10/site-packages/stretch_joint_reader-0.0.0-py3.10.egg-info
+running install_scripts
+Installing run script to /home/nileshthakur/ament_ws/install/stretch_joint_reader/lib/stretch_joint_reader
+writing list of installed files to '/home/nileshthakur/ament_ws/build/stretch_joint_reader/install.log'

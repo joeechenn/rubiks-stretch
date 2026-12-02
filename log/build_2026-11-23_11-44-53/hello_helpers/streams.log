@@ -1,0 +1,22 @@
+[3.368s] Invoking command in '/home/nileshthakur/ament_ws/src/stretch_ros2/hello_helpers': PYTHONPATH=/home/nileshthakur/ament_ws/build/hello_helpers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/nileshthakur/ament_ws/install/hello_helpers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/hello_helpers build --build-base /home/nileshthakur/ament_ws/build/hello_helpers/build install --record /home/nileshthakur/ament_ws/build/hello_helpers/install.log --single-version-externally-managed install_data
+[3.845s] running egg_info
+[3.845s] writing ../../../build/hello_helpers/hello_helpers.egg-info/PKG-INFO
+[3.846s] writing dependency_links to ../../../build/hello_helpers/hello_helpers.egg-info/dependency_links.txt
+[3.847s] writing entry points to ../../../build/hello_helpers/hello_helpers.egg-info/entry_points.txt
+[3.847s] writing requirements to ../../../build/hello_helpers/hello_helpers.egg-info/requires.txt
+[3.847s] writing top-level names to ../../../build/hello_helpers/hello_helpers.egg-info/top_level.txt
+[3.851s] reading manifest file '../../../build/hello_helpers/hello_helpers.egg-info/SOURCES.txt'
+[3.852s] adding license file 'LICENSE.md'
+[3.855s] writing manifest file '../../../build/hello_helpers/hello_helpers.egg-info/SOURCES.txt'
+[3.856s] running build
+[3.856s] running build_py
+[3.856s] running install
+[3.857s] running install_lib
+[3.860s] running install_data
+[3.861s] running install_egg_info
+[3.861s] removing '/home/nileshthakur/ament_ws/install/hello_helpers/lib/python3.10/site-packages/hello_helpers-0.2.0-py3.10.egg-info' (and everything under it)
+[3.862s] Copying ../../../build/hello_helpers/hello_helpers.egg-info to /home/nileshthakur/ament_ws/install/hello_helpers/lib/python3.10/site-packages/hello_helpers-0.2.0-py3.10.egg-info
+[3.862s] running install_scripts
+[3.898s] Installing configure_wrist script to /home/nileshthakur/ament_ws/install/hello_helpers/lib/hello_helpers
+[3.900s] writing list of installed files to '/home/nileshthakur/ament_ws/build/hello_helpers/install.log'
+[4.000s] Invoked command in '/home/nileshthakur/ament_ws/src/stretch_ros2/hello_helpers' returned '0': PYTHONPATH=/home/nileshthakur/ament_ws/build/hello_helpers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/nileshthakur/ament_ws/install/hello_helpers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/hello_helpers build --build-base /home/nileshthakur/ament_ws/build/hello_helpers/build install --record /home/nileshthakur/ament_ws/build/hello_helpers/install.log --single-version-externally-managed install_data

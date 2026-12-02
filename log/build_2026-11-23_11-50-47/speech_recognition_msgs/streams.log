@@ -1,0 +1,242 @@
+[0.488s] Invoking command in '/home/nileshthakur/ament_ws/build/speech_recognition_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/speech_recognition_msgs -- -j16 -l16
+[1.998s] [  1%] Built target speech_recognition_msgs__cpp
+[1.998s] [ 12%] Built target speech_recognition_msgs__rosidl_generator_c
+[1.998s] [ 12%] Built target ament_cmake_python_copy_speech_recognition_msgs
+[1.998s] [ 23%] Built target speech_recognition_msgs__rosidl_typesupport_introspection_cpp
+[1.998s] [ 34%] Built target speech_recognition_msgs__rosidl_typesupport_cpp
+[1.998s] [ 46%] Built target speech_recognition_msgs__rosidl_typesupport_fastrtps_cpp
+[1.998s] [ 68%] Built target speech_recognition_msgs__rosidl_typesupport_fastrtps_c
+[1.998s] [ 68%] Built target speech_recognition_msgs__rosidl_typesupport_c
+[1.998s] [ 79%] Built target speech_recognition_msgs__rosidl_typesupport_introspection_c
+[1.998s] [ 79%] Built target speech_recognition_msgs
+[1.998s] [ 80%] Built target speech_recognition_msgs__py
+[1.998s] [ 90%] Built target speech_recognition_msgs__rosidl_generator_py
+[1.998s] [ 93%] Built target speech_recognition_msgs__rosidl_typesupport_fastrtps_c__pyext
+[1.998s] [ 96%] Built target speech_recognition_msgs__rosidl_typesupport_introspection_c__pyext
+[1.999s] [100%] Built target speech_recognition_msgs__rosidl_typesupport_c__pyext
+[1.999s] running egg_info
+[1.999s] writing speech_recognition_msgs.egg-info/PKG-INFO
+[2.000s] writing dependency_links to speech_recognition_msgs.egg-info/dependency_links.txt
+[2.000s] writing top-level names to speech_recognition_msgs.egg-info/top_level.txt
+[2.001s] reading manifest file 'speech_recognition_msgs.egg-info/SOURCES.txt'
+[2.001s] writing manifest file 'speech_recognition_msgs.egg-info/SOURCES.txt'
+[2.001s] [100%] Built target ament_cmake_python_build_speech_recognition_msgs_egg
+[2.011s] Invoked command in '/home/nileshthakur/ament_ws/build/speech_recognition_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/speech_recognition_msgs -- -j16 -l16
+[2.013s] Invoking command in '/home/nileshthakur/ament_ws/build/speech_recognition_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/speech_recognition_msgs
+[2.100s] -- Install configuration: ""
+[2.100s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/ament_index/resource_index/rosidl_interfaces/speech_recognition_msgs
+[2.100s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.100s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.100s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.100s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__functions.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__type_support.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__struct.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__functions.c
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/speech_recognition.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/grammar.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__functions.c
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__struct.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__struct.h
+[2.101s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__struct.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__type_support.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__functions.c
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__functions.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__type_support.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__struct.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__type_support.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__functions.h
+[2.102s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__functions.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__functions.c
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__functions.c
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__type_support.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__functions.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/vocabulary.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/rosidl_generator_c__visibility_control.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/speech_recognition_candidates.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/phrase_rule.h
+[2.144s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/library_path.sh
+[2.145s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/library_path.dsv
+[2.146s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_generator_c.so
+[2.148s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__rosidl_typesupport_fastrtps_c.h
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__rosidl_typesupport_fastrtps_c.h
+[2.150s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__rosidl_typesupport_fastrtps_c.h
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__rosidl_typesupport_fastrtps_c.h
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__rosidl_typesupport_fastrtps_c.h
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_fastrtps_c.so
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.151s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__rosidl_typesupport_introspection_c.h
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__type_support.c
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__rosidl_typesupport_introspection_c.h
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__type_support.c
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__rosidl_typesupport_introspection_c.h
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__rosidl_typesupport_introspection_c.h
+[2.152s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__type_support.c
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__type_support.c
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__rosidl_typesupport_introspection_c.h
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__type_support.c
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_introspection_c.so
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_c.so
+[2.153s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__traits.hpp
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__builder.hpp
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__struct.hpp
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__type_support.hpp
+[2.154s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/speech_recognition.hpp
+[2.155s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.155s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.169s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__struct.hpp
+[2.169s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__struct.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__builder.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__traits.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__type_support.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__type_support.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__builder.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__struct.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__struct.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__traits.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__builder.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__builder.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__traits.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__type_support.hpp
+[2.170s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__type_support.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__traits.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/rosidl_generator_cpp__visibility_control.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/speech_recognition_candidates.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/grammar.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/phrase_rule.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/vocabulary.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/dds_fastrtps
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__rosidl_typesupport_fastrtps_cpp.hpp
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[2.171s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__rosidl_typesupport_fastrtps_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__rosidl_typesupport_fastrtps_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/dds_fastrtps
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__rosidl_typesupport_fastrtps_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__rosidl_typesupport_fastrtps_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_fastrtps_cpp.so
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__type_support.cpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/srv/detail/speech_recognition__rosidl_typesupport_introspection_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__rosidl_typesupport_introspection_cpp.hpp
+[2.172s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__rosidl_typesupport_introspection_cpp.hpp
+[2.173s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/vocabulary__type_support.cpp
+[2.173s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/speech_recognition_candidates__type_support.cpp
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__type_support.cpp
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__type_support.cpp
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/grammar__rosidl_typesupport_introspection_cpp.hpp
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/include/speech_recognition_msgs/speech_recognition_msgs/msg/detail/phrase_rule__rosidl_typesupport_introspection_cpp.hpp
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_introspection_cpp.so
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_typesupport_cpp.so
+[2.190s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/pythonpath.sh
+[2.191s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/pythonpath.dsv
+[2.191s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs-4.3.2-py3.10.egg-info
+[2.191s] -- Installing: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs-4.3.2-py3.10.egg-info/top_level.txt
+[2.191s] -- Installing: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs-4.3.2-py3.10.egg-info/PKG-INFO
+[2.191s] -- Installing: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs-4.3.2-py3.10.egg-info/dependency_links.txt
+[2.191s] -- Installing: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs-4.3.2-py3.10.egg-info/SOURCES.txt
+[2.191s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs
+[2.192s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/srv
+[2.192s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/srv/__init__.py
+[2.192s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/srv/_speech_recognition.py
+[2.207s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/srv/_speech_recognition_s.c
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/__init__.py
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/libspeech_recognition_msgs__rosidl_generator_py.so
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/_speech_recognition_msgs_s.ep.rosidl_typesupport_c.c
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/__init__.py
+[2.228s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_speech_recognition_candidates.py
+[2.229s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_vocabulary_s.c
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_vocabulary.py
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_phrase_rule.py
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_phrase_rule_s.c
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_grammar.py
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_speech_recognition_candidates_s.c
+[2.252s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg/_grammar_s.c
+[2.253s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[2.253s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/_speech_recognition_msgs_s.ep.rosidl_typesupport_introspection_c.c
+[2.253s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/_speech_recognition_msgs_s.ep.rosidl_typesupport_fastrtps_c.c
+[2.317s] Listing '/home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs'...
+[2.317s] Listing '/home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/msg'...
+[2.317s] Listing '/home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/srv'...
+[2.319s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/local/lib/python3.10/dist-packages/speech_recognition_msgs/speech_recognition_msgs_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib/libspeech_recognition_msgs__rosidl_generator_py.so
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/Grammar.idl
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/PhraseRule.idl
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/SpeechRecognitionCandidates.idl
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/Vocabulary.idl
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/srv/SpeechRecognition.idl
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/Grammar.msg
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/PhraseRule.msg
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/SpeechRecognitionCandidates.msg
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/msg/Vocabulary.msg
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/srv/SpeechRecognition.srv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/srv/SpeechRecognition_Request.msg
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/srv/SpeechRecognition_Response.msg
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/ament_index/resource_index/package_run_dependencies/speech_recognition_msgs
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/ament_index/resource_index/parent_prefix_path/speech_recognition_msgs
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/ament_prefix_path.sh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/ament_prefix_path.dsv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/path.sh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/environment/path.dsv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/local_setup.bash
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/local_setup.sh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/local_setup.zsh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/local_setup.dsv
+[2.323s] -- Installing: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/package.dsv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/ament_index/resource_index/packages/speech_recognition_msgs
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_generator_cExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_generator_cExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_typesupport_fastrtps_cExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_introspection_cExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_cExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_cExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_generator_cppExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_typesupport_fastrtps_cppExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_introspection_cppExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_cppExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgs__rosidl_typesupport_cppExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_generator_pyExport.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/export_speech_recognition_msgs__rosidl_generator_pyExport-noconfig.cmake
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/rosidl_cmake-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/ament_cmake_export_dependencies-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/ament_cmake_export_include_directories-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/ament_cmake_export_libraries-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/ament_cmake_export_targets-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgsConfig.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/cmake/speech_recognition_msgsConfig-version.cmake
+[2.324s] -- Up-to-date: /home/nileshthakur/ament_ws/install/speech_recognition_msgs/share/speech_recognition_msgs/package.xml
+[2.336s] Invoked command in '/home/nileshthakur/ament_ws/build/speech_recognition_msgs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/speech_recognition_msgs

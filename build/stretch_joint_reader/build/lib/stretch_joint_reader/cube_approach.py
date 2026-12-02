@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""Move the Stretch gripper over a Rubik's cube in one approach (no tracking loop).
+
+Usage (Stretch driver must be running; regular terminal, or `unset GTK_PATH` first):
+    python3 cube_approach.py               # find the cube, move over it, exit
+    python3 cube_approach.py --dry-run     # find and plan, print the moves, send nothing
+    python3 cube_approach.py --no-gui      # headless
+
+Procedure:
+  1. Start pose: wrist pitched straight down, gripper open.
+  2. WRIST camera (D405): find the cube face and get its 3D position (distance from the
+     sticker size), transformed into base_link.
+  3. Coarse move: lift + wrist_extension + wrist_yaw put the grasp center
+     --coarse-clearance above the cube.
+  4. WRIST camera again, now closer, for a precise position.
+  5. Fine move with the same solver, to --clearance above the cube. Then exit, ready
+     to grasp.
+  With --use-head, step 2 uses the head camera (D435i + depth) instead; it needs the
+  cube large and clearly visible in the head view (--head-pan / --head-tilt).
+  If the cube is not visible in a stage, the script waits there until it is.
+
+The DRIVE BASE NEVER MOVES: every command goes through move_arm(), which only accepts
+the joints in ALLOWED_JOINTS and refuses anything else (translate/rotate_mobile_base).
+Because the arm can only reach along one line, the sideways (across-the-arm) offset is
+corrected with wrist_yaw, which swings the grasp center around the yaw axis. That only
+covers a few cm (printed at start as "yaw reach"); place the cube within that of the
+arm's line.
+
+All positions go through TF into base_link, so no camera-to-arm sign calibration is
+needed. With --use-head, the head camera is stopped before the wrist camera starts (one
+at a time, as the D405 drops frames when both stream).
+"""
+import argparse
+import math
+import os
+import signal
+import subprocess
+import sys
+import threading
+import time
+from collections import deque
+
+import cv2
+import numpy as np
+import rclpy
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import CameraInfo, Image
+from std_srvs.srv import Trigger
+
+import hello_helpers.hello_misc as hm
+
+# cube_contour parses sys.argv when imported; hide our flags from it.
+_argv, sys.argv = sys.argv, sys.argv[:1]
+import cube_contour as cc   # noqa: E402  (sticker detector)
+sys.argv = _argv
+
+STICKER_PITCH_M = 0.019          # center-to-center sticker spacing of a standard 3x3 cube
+WIN = 'cube approach'
+
+# The only joints this script may command. No mobile-base joint is in here, on purpose.
+ALLOWED_JOINTS = {
+    'joint_lift', 'wrist_extension',
+    'joint_wrist_yaw', 'joint_wrist_pitch', 'joint_wrist_roll',
+    'joint_gripper_finger_left', 'joint_head_pan', 'joint_head_tilt',
+}
+LIMITS = {'joint_lift': (0.15, 1.09), 'wrist_extension': (0.0, 0.50),
+          'joint_wrist_yaw': (-1.75, 4.0)}
+
+# Per-camera settings. params = (canny lo, canny hi, min area, max area) for cube_contour.
+HEAD = dict(
+    label='head', node='camera', rotate=True, spread_m=0.04,
+    launch=['d435i_high_resolution.launch.py'],
+    color='/camera/color/image_raw', info='/camera/color/camera_info',
+    depth='/camera/aligned_depth_to_color/image_raw', params=(40, 120, 40, 3000))
+WRIST = dict(
+    label='wrist', node='gripper_camera', rotate=False, spread_m=0.01,
+    # pointcloud + depth alignment make the D405 drop/freeze color frames
+    launch=['d405_basic.launch.py', 'pointcloud.enable:=false', 'align_depth.enable:=false'],
+    color='/gripper_camera/color/image_rect_raw', info='/gripper_camera/color/camera_info',
+    depth=None, params=(40, 120, 150, 8000))
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    p.add_argument('--dry-run', action='store_true', help='plan and print moves, send nothing')
+    p.add_argument('--no-gui', dest='gui', action='store_false', help='no camera window')
+    p.add_argument('--lift', type=float, default=0.92, help='start lift height (m)')
+    p.add_argument('--pitch', type=float, default=-1.5, help='wrist pitch, straight down (rad)')
+    p.add_argument('--use-head', action='store_true',
+                   help='use the head camera for the coarse step (default: wrist camera)')
+    p.add_argument('--head-pan', type=float, default=-1.57, help='head pan for stage 1 (rad)')
+    p.add_argument('--head-tilt', type=float, default=-0.9, help='head tilt for stage 1 (rad)')
+    p.add_argument('--coarse-clearance', type=float, default=0.15,
+                   help='grasp-center height above the cube after the head-camera move (m)')
+    p.add_argument('--clearance', type=float, default=0.08,
+                   help='grasp-center height above the cube after the wrist-camera move (m)')
+    p.add_argument('--min-matched', type=int, default=4,
+                   help='stickers the detector must really see to trust a detection')
+    p.add_argument('--confirm', type=int, default=3,
+                   help='consistent detections averaged per stage')
+    return p.parse_args()
+
+
+def wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+class CubeApproach(hm.HelloNode):
+    def __init__(self, args):
+        hm.HelloNode.__init__(self)
+        self.args = args
+        self.lock = threading.Lock()
+        self.msgs = {}
+        self.seq = 0
+        self.subs = []
+        self.camera_procs = []
+
+    # ---------- safe motion (the only way this script moves the robot) ----------
+    def move_arm(self, pose):
+        bad = set(pose) - ALLOWED_JOINTS
+        if bad:
+            raise RuntimeError(f'refusing to command {sorted(bad)}: base/other joints disabled')
+        pose = {j: float(np.clip(v, *LIMITS[j])) if j in LIMITS else float(v)
+                for j, v in pose.items()}
+        text = ', '.join(f'{j}={v:.3f}' for j, v in pose.items())
+        if self.args.dry_run:
+            self.get_logger().info(f'[dry-run] would move {text}')
+            return
+        self.get_logger().info(f'move {text}')
+        self.move_to_pose(pose, blocking=True)
+
+    def joint(self, name):
+        js = self.joint_state
+        if name == 'wrist_extension':
+            return hm.get_wrist_state(js)[0]
+        return js.position[js.name.index(name)]
+
+    def call(self, client):
+        fut = client.call_async(Trigger.Request())
+        while not fut.done() and rclpy.ok():
+            time.sleep(0.02)
+
+    # ---------- cameras ----------
+    def start_camera(self, cam):
+        """Launch the camera unless it is already running; subscribe to its topics."""
+        end = time.time() + 3.0       # discovery takes a moment; don't start a duplicate
+        running = False
+        while time.time() < end and not running:
+            running = (self.count_publishers(cam['color']) > 0
+                       or cam['node'] in self.get_node_names())
+            time.sleep(0.2)
+        if running:
+            self.get_logger().info(f'{cam["label"]} camera already running')
+        else:
+            self.get_logger().info(f'starting {cam["label"]} camera: {" ".join(cam["launch"])}')
+            proc = subprocess.Popen(['ros2', 'launch', 'stretch_core'] + cam['launch'],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                    start_new_session=True)   # own group: kill node with it
+            self.camera_procs.append((cam['label'], proc))
+        with self.lock:
+            self.msgs = {}
+        if self.subs:                              # already listening (camera kept on)
+            return
+        for key in ('color', 'info', 'depth'):
+            if cam[key]:
+                mtype = CameraInfo if key == 'info' else Image
+                self.subs.append(self.create_subscription(
+                    mtype, cam[key], lambda m, k=key: self.on_msg(k, m),
+                    qos_profile_sensor_data))
+
+    def stop_camera(self, label=None):
+        """Unsubscribe; stop camera processes we launched (all, or the one named)."""
+        for s in self.subs:
+            self.destroy_subscription(s)
+        self.subs = []
+        keep = []
+        for name, proc in self.camera_procs:
+            if label is not None and name != label:
+                keep.append((name, proc))
+                continue
+            try:
+                pgid = os.getpgid(proc.pid)
+                os.killpg(pgid, signal.SIGINT)
+                try:
+                    proc.wait(timeout=8)
+                except subprocess.TimeoutExpired:
+                    pass
+                os.killpg(pgid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        self.camera_procs = keep
+
+    def on_msg(self, key, msg):
+        with self.lock:
+            self.msgs[key] = msg
+            if key == 'color':
+                self.seq += 1
+
+    def next_frame(self, after_seq, timeout=1.0):
+        end = time.time() + timeout
+        while time.time() < end and rclpy.ok():
+            with self.lock:
+                if self.seq > after_seq and 'color' in self.msgs and 'info' in self.msgs:
+                    return dict(self.msgs), self.seq
+            time.sleep(0.005)
+        return None, after_seq
+
+    @staticmethod
+    def to_bgr(msg):
+        # Built by hand: cv_bridge conflicts with the pip OpenCV here.
+        img = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.width, 3)
+        return img[:, :, ::-1].copy() if msg.encoding == 'rgb8' else img.copy()
+
+    # ---------- perception: pixel -> base_link ----------
+    def locate(self, cam, msgs):
+        """Return (cube point in base_link or None, view to show, grid or None, note)."""
+        frame = self.to_bgr(msgs['color'])
+        view = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE) if cam['rotate'] else frame
+        grid = cc.find_face(view, cam['params'])[3]
+        if grid is None or grid[2] < self.args.min_matched:
+            return None, view, None, 'no cube'
+        centers, pitch, _ = grid
+        u, v = centers[1, 1]
+        if cam['rotate']:                          # back to the camera's own pixel frame
+            u, v = v, frame.shape[0] - 1 - u
+        info = msgs['info']
+        fx, fy, cx, cy = info.k[0], info.k[4], info.k[2], info.k[5]
+
+        z, how = None, 'size'
+        dmsg = msgs.get('depth')
+        if dmsg is not None and dmsg.encoding in ('16UC1', 'mono16') \
+                and (dmsg.height, dmsg.width) == frame.shape[:2]:
+            depth = np.frombuffer(dmsg.data, np.uint16).reshape(dmsg.height, dmsg.width)
+            r = max(2, int(0.3 * pitch))
+            patch = depth[max(int(v) - r, 0):int(v) + r + 1, max(int(u) - r, 0):int(u) + r + 1]
+            patch = patch[patch > 0]
+            if patch.size:
+                z, how = float(np.median(patch)) / 1000.0, 'depth'
+        if z is None:                              # sticker size gives the distance
+            z = fx * STICKER_PITCH_M / pitch
+        p_cam = np.array([(u - cx) * z / fx, (v - cy) * z / fy, z, 1.0])
+
+        T, _ = hm.get_p1_to_p2_matrix(info.header.frame_id, 'base_link', self.tf2_buffer)
+        if T is None:
+            return None, view, grid, 'no TF'
+        p = (T @ p_cam)[:3]
+        if not (-0.2 < p[2] < 1.3 and np.linalg.norm(p[:2]) < 1.5):
+            return None, view, grid, 'implausible position'
+        return p, view, grid, f'{how} z={z:.2f} m'
+
+    def find_cube(self, cam, stop=True):
+        """Wait (forever) until the cube is seen consistently; return its base_link point."""
+        a = self.args
+        self.start_camera(cam)
+        recent = deque(maxlen=a.confirm)
+        seq, last_warn = 0, 0.0
+        try:
+            while rclpy.ok():
+                msgs, seq = self.next_frame(seq)
+                if msgs is None:
+                    if time.time() - last_warn > 5.0:
+                        self.get_logger().warn(f'no frames on {cam["color"]} yet')
+                        last_warn = time.time()
+                    self.show(None, f'{cam["label"]}: waiting for camera...', cc.WHITE)
+                    continue
+                p, view, grid, note = self.locate(cam, msgs)
+                if p is None:
+                    if time.time() - last_warn > 3.0:
+                        self.get_logger().info(f'{cam["label"]} camera: {note}, waiting')
+                        last_warn = time.time()
+                    recent.clear()
+                    self.show(view, f'{cam["label"]}: {note} - waiting', cc.RED, grid)
+                    continue
+                recent.append(p)
+                self.show(view, f'{cam["label"]}: cube {len(recent)}/{a.confirm}  {note}',
+                          cc.GREEN, grid)
+                if len(recent) == a.confirm:
+                    pts = np.array(recent)
+                    med = np.median(pts, axis=0)
+                    if np.max(np.linalg.norm(pts - med, axis=1)) < cam['spread_m']:
+                        self.get_logger().info(
+                            f'{cam["label"]} camera: cube at base_link '
+                            f'({med[0]:+.3f}, {med[1]:+.3f}, {med[2]:+.3f}) m [{note}]')
+                        return med
+            raise KeyboardInterrupt
+        finally:
+            if stop:
+                for s in self.subs:
+                    self.destroy_subscription(s)
+                self.subs = []
+                self.stop_camera(cam['label'])
+
+    def show(self, view, text, color, grid=None):
+        if not self.args.gui:
+            return
+        view = np.zeros((480, 640, 3), np.uint8) if view is None else view.copy()
+        if grid is not None:
+            centers, pitch, _ = grid
+            for q in centers.reshape(-1, 2):
+                cv2.circle(view, (int(q[0]), int(q[1])), 5, color, 2)
+            cv2.drawContours(view, [cc.grid_box(centers, pitch)], -1, cc.RED, 2)
+        cv2.putText(view, text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2)
+        cv2.imshow(WIN, view)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            raise KeyboardInterrupt
+
+    # ---------- planning: cube point -> lift / extension / yaw ----------
+    def tf(self, frame):
+        T, _ = hm.get_p1_to_p2_matrix(frame, 'base_link', self.tf2_buffer, timeout_s=1.0)
+        if T is None:
+            raise RuntimeError(f'no TF from {frame} to base_link')
+        return T
+
+    def arm_geometry(self):
+        """Current grasp center G, yaw pivot P, extension direction d, yaw sense s."""
+        G = self.tf('link_grasp_center')[:3, 3]
+        Ty = self.tf('link_wrist_yaw')
+        P = Ty[:3, 3]
+        d = (self.tf('link_arm_l0')[:3, :3] @ [0, 0, 1])[:2]   # joint_arm_l0 axis is +z
+        d = d / np.linalg.norm(d)
+        # joint_wrist_yaw axis is -z of link_wrist_yaw; +1 = positive yaw turns CCW from above
+        s = 1.0 if (Ty[:3, :3] @ [0, 0, -1])[2] > 0 else -1.0
+        return G, P, d, s
+
+    def plan(self, cube, clearance):
+        """Joint goals that put the grasp center `clearance` above `cube`, + residuals."""
+        G, P, d, s = self.arm_geometry()
+        n = np.array([-d[1], d[0]])                # across the arm (CCW from d)
+        R, Q = G[:2] - P[:2], cube[:2] - P[:2]
+        r = float(np.linalg.norm(R))
+        psi_cur = math.atan2(R @ n, R @ d)
+        q_d, q_n = float(Q @ d), float(Q @ n)
+        ext, yaw, lift = (self.joint(j) for j in ('wrist_extension', 'joint_wrist_yaw',
+                                                  'joint_lift'))
+
+        options = []
+        if r > 0.005:
+            base = math.asin(float(np.clip(q_n / r, -1.0, 1.0)))
+            for psi in (base, math.pi - base):
+                for k in (-1, 0, 1):
+                    y = yaw + s * wrap(psi - psi_cur) + 2 * math.pi * k
+                    if LIMITS['joint_wrist_yaw'][0] <= y <= LIMITS['joint_wrist_yaw'][1]:
+                        options.append((psi, y))
+        if not options:                            # yaw can't help: keep the current yaw
+            options = [(psi_cur, yaw)]
+
+        def score(o):
+            psi, y = o
+            e = ext + q_d - r * math.cos(psi)
+            over = max(0.0, LIMITS['wrist_extension'][0] - e, e - LIMITS['wrist_extension'][1])
+            return (over > 1e-3, abs(y - yaw))
+
+        psi, yaw_goal = min(options, key=score)
+        ext_goal = ext + q_d - r * math.cos(psi)
+        lift_goal = lift + (cube[2] + clearance - G[2])
+        side_left = q_n - r * math.sin(psi)        # what yaw could not cover
+        return dict(lift=lift_goal, ext=ext_goal, yaw=yaw_goal, side_left=side_left,
+                    ext_clipped=not (LIMITS['wrist_extension'][0] <= ext_goal
+                                     <= LIMITS['wrist_extension'][1]), yaw_reach=r)
+
+    def execute(self, plan, name):
+        a = self.args
+        self.get_logger().info(
+            f'{name} move: lift {plan["lift"]:.3f}, extension {plan["ext"]:.3f}, '
+            f'yaw {plan["yaw"]:.2f} rad; sideways offset yaw could not reach: '
+            f'{plan["side_left"] * 1000:+.0f} mm')
+        if abs(plan['side_left']) > 0.01:
+            self.get_logger().warn('cube is off the arm line by more than yaw can reach; '
+                                   'move the cube toward the arm line for a centered grasp')
+        if plan['ext_clipped']:
+            self.get_logger().warn('extension goal is outside 0-0.50 m; clipped')
+        going_up = plan['lift'] > self.joint('joint_lift') or a.dry_run
+        arm = {'wrist_extension': plan['ext'], 'joint_wrist_yaw': plan['yaw']}
+        # Go up before reaching out, and reach out before going down.
+        if going_up:
+            self.move_arm({'joint_lift': plan['lift']})
+            self.move_arm(arm)
+        else:
+            self.move_arm(arm)
+            self.move_arm({'joint_lift': plan['lift']})
+
+    # ---------- procedure ----------
+    def run(self):
+        a = self.args
+        hm.HelloNode.main(self, 'cube_approach', 'cube_approach',
+                          wait_for_first_pointcloud=False)
+        if a.gui:
+            cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
+        if a.dry_run:
+            self.get_logger().info('DRY RUN: nothing will move')
+        else:
+            self.call(self.switch_to_position_mode_service)
+        while not self.joint_state.name and rclpy.ok():
+            time.sleep(0.05)
+
+        self.get_logger().info('start pose (base disabled)')
+        self.move_arm({'joint_lift': a.lift})
+        self.move_arm({'joint_wrist_yaw': 0.0, 'joint_wrist_pitch': a.pitch,
+                       'joint_wrist_roll': 0.0, 'joint_gripper_finger_left': 0.5})
+        if a.use_head:
+            self.move_arm({'joint_head_pan': a.head_pan, 'joint_head_tilt': a.head_tilt})
+        G, P, _, _ = self.arm_geometry()
+        self.get_logger().info(f'yaw reach (sideways correction available): '
+                               f'+-{np.linalg.norm(G[:2] - P[:2]) * 100:.1f} cm')
+
+        if a.use_head:
+            cube = self.find_cube(HEAD)
+        else:
+            cube = self.find_cube(WRIST, stop=False)   # keep the D405 on for the fine step
+        self.execute(self.plan(cube, a.coarse_clearance),
+                     'coarse (%s camera)' % ('head' if a.use_head else 'wrist'))
+
+        time.sleep(0.5)                            # let the arm settle before looking again
+        cube = self.find_cube(WRIST)
+        self.execute(self.plan(cube, a.clearance), 'fine (wrist camera)')
+
+        if a.dry_run:
+            self.get_logger().info('dry run done (nothing moved)')
+            return
+        time.sleep(0.5)                            # let TF catch up with the last move
+        G = self.tf('link_grasp_center')[:3, 3]
+        err = G - (cube + [0, 0, a.clearance])
+        self.get_logger().info(
+            f'done: grasp center vs target  x {err[0] * 1000:+.0f}  y {err[1] * 1000:+.0f}  '
+            f'z {err[2] * 1000:+.0f} mm. Ready to grasp.')
+
+
+def main():
+    args = parse_args()
+    node = CubeApproach(args)
+    try:
+        node.run()
+    except KeyboardInterrupt:
+        node.get_logger().info('stopped by user')
+    finally:
+        node.stop_camera()
+        cv2.destroyAllWindows()
+        if rclpy.ok():
+            rclpy.shutdown()
+        node.new_thread.join()
+
+
+if __name__ == '__main__':
+    main()

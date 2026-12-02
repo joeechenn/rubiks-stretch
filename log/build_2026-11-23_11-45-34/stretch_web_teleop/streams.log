@@ -1,0 +1,231 @@
+[0.023s] Invoking command in '/home/nileshthakur/ament_ws/build/stretch_web_teleop': CMAKE_PREFIX_PATH=/home/nileshthakur/ament_ws/install/rosbridge_server:/home/nileshthakur/ament_ws/install/rosapi:/home/nileshthakur/ament_ws/install/rosbridge_library:/home/nileshthakur/ament_ws/install/rosbridge_test_msgs:/home/nileshthakur/ament_ws/install/rosbridge_msgs:/home/nileshthakur/ament_ws/install/rosapi_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher:/home/nileshthakur/ament_ws/install/stretch_web_teleop:/home/nileshthakur/ament_ws/install/stretch_rtabmap:/home/nileshthakur/ament_ws/install/stretch_nav2:/home/nileshthakur/ament_ws/install/stretch_description:/home/nileshthakur/ament_ws/install/speech_recognition_msgs:/home/nileshthakur/ament_ws/install/sound_play_msgs:/home/nileshthakur/ament_ws/install/audio_common:/home/nileshthakur/ament_ws/install/sound_play:/home/nileshthakur/ament_ws/install/sllidar_ros2:/home/nileshthakur/ament_ws/install/rosbridge_suite:/home/nileshthakur/ament_ws/install/ros2_numpy:/home/nileshthakur/ament_ws/install/realsense2_description:/home/nileshthakur/ament_ws/install/realsense2_camera:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs:/home/nileshthakur/ament_ws/install/audio_play:/home/nileshthakur/ament_ws/install/audio_capture:/home/nileshthakur/ament_ws/install/audio_common_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble LD_LIBRARY_PATH=/home/nileshthakur/ament_ws/install/rosbridge_test_msgs/lib:/home/nileshthakur/ament_ws/install/rosbridge_msgs/lib:/home/nileshthakur/ament_ws/install/rosapi_msgs/lib:/home/nileshthakur/ament_ws/install/tf2_web_republisher/lib:/home/nileshthakur/ament_ws/install/stretch_web_teleop/lib:/home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib:/home/nileshthakur/ament_ws/install/sound_play_msgs/lib:/home/nileshthakur/ament_ws/install/realsense2_camera/lib:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs/lib:/home/nileshthakur/ament_ws/install/audio_play/lib:/home/nileshthakur/ament_ws/install/audio_capture/lib:/home/nileshthakur/ament_ws/install/audio_common_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/stretch_web_teleop -- -j16 -l16
+[0.083s] [  5%] Built target stretch_web_teleop__cpp
+[0.083s] [ 12%] Built target stretch_web_teleop__rosidl_generator_c
+[0.090s] [ 12%] Built target ament_cmake_python_copy_stretch_web_teleop_helpers
+[0.098s] [ 12%] Built target ament_cmake_python_copy_stretch_web_teleop
+[0.119s] [ 23%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_cpp
+[0.119s] [ 33%] Built target stretch_web_teleop__rosidl_typesupport_cpp
+[0.127s] [ 43%] Built target stretch_web_teleop__rosidl_typesupport_introspection_c
+[0.133s] [ 53%] Built target stretch_web_teleop__rosidl_typesupport_c
+[0.138s] [ 64%] Built target stretch_web_teleop__rosidl_typesupport_introspection_cpp
+[0.143s] [ 74%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_c
+[0.171s] [ 74%] Built target stretch_web_teleop
+[0.199s] [ 76%] Built target stretch_web_teleop__py
+[0.229s] [ 84%] Built target stretch_web_teleop__rosidl_generator_py
+[0.255s] [ 89%] Built target stretch_web_teleop__rosidl_typesupport_introspection_c__pyext
+[0.255s] [ 94%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_c__pyext
+[0.257s] [100%] Built target stretch_web_teleop__rosidl_typesupport_c__pyext
+[0.356s] running egg_info
+[0.357s] writing stretch_web_teleop_helpers.egg-info/PKG-INFO
+[0.357s] writing dependency_links to stretch_web_teleop_helpers.egg-info/dependency_links.txt
+[0.357s] writing top-level names to stretch_web_teleop_helpers.egg-info/top_level.txt
+[0.360s] reading manifest file 'stretch_web_teleop_helpers.egg-info/SOURCES.txt'
+[0.360s] writing manifest file 'stretch_web_teleop_helpers.egg-info/SOURCES.txt'
+[0.360s] running egg_info
+[0.361s] writing stretch_web_teleop.egg-info/PKG-INFO
+[0.361s] writing dependency_links to stretch_web_teleop.egg-info/dependency_links.txt
+[0.361s] writing top-level names to stretch_web_teleop.egg-info/top_level.txt
+[0.363s] reading manifest file 'stretch_web_teleop.egg-info/SOURCES.txt'
+[0.364s] writing manifest file 'stretch_web_teleop.egg-info/SOURCES.txt'
+[0.389s] [100%] Built target ament_cmake_python_build_stretch_web_teleop_egg
+[0.389s] [100%] Built target ament_cmake_python_build_stretch_web_teleop_helpers_egg
+[0.684s] Invoked command in '/home/nileshthakur/ament_ws/build/stretch_web_teleop' returned '0': CMAKE_PREFIX_PATH=/home/nileshthakur/ament_ws/install/rosbridge_server:/home/nileshthakur/ament_ws/install/rosapi:/home/nileshthakur/ament_ws/install/rosbridge_library:/home/nileshthakur/ament_ws/install/rosbridge_test_msgs:/home/nileshthakur/ament_ws/install/rosbridge_msgs:/home/nileshthakur/ament_ws/install/rosapi_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher:/home/nileshthakur/ament_ws/install/stretch_web_teleop:/home/nileshthakur/ament_ws/install/stretch_rtabmap:/home/nileshthakur/ament_ws/install/stretch_nav2:/home/nileshthakur/ament_ws/install/stretch_description:/home/nileshthakur/ament_ws/install/speech_recognition_msgs:/home/nileshthakur/ament_ws/install/sound_play_msgs:/home/nileshthakur/ament_ws/install/audio_common:/home/nileshthakur/ament_ws/install/sound_play:/home/nileshthakur/ament_ws/install/sllidar_ros2:/home/nileshthakur/ament_ws/install/rosbridge_suite:/home/nileshthakur/ament_ws/install/ros2_numpy:/home/nileshthakur/ament_ws/install/realsense2_description:/home/nileshthakur/ament_ws/install/realsense2_camera:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs:/home/nileshthakur/ament_ws/install/audio_play:/home/nileshthakur/ament_ws/install/audio_capture:/home/nileshthakur/ament_ws/install/audio_common_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble LD_LIBRARY_PATH=/home/nileshthakur/ament_ws/install/rosbridge_test_msgs/lib:/home/nileshthakur/ament_ws/install/rosbridge_msgs/lib:/home/nileshthakur/ament_ws/install/rosapi_msgs/lib:/home/nileshthakur/ament_ws/install/tf2_web_republisher/lib:/home/nileshthakur/ament_ws/install/stretch_web_teleop/lib:/home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib:/home/nileshthakur/ament_ws/install/sound_play_msgs/lib:/home/nileshthakur/ament_ws/install/realsense2_camera/lib:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs/lib:/home/nileshthakur/ament_ws/install/audio_play/lib:/home/nileshthakur/ament_ws/install/audio_capture/lib:/home/nileshthakur/ament_ws/install/audio_common_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/stretch_web_teleop -- -j16 -l16
+[0.685s] Invoking command in '/home/nileshthakur/ament_ws/build/stretch_web_teleop': CMAKE_PREFIX_PATH=/home/nileshthakur/ament_ws/install/rosbridge_server:/home/nileshthakur/ament_ws/install/rosapi:/home/nileshthakur/ament_ws/install/rosbridge_library:/home/nileshthakur/ament_ws/install/rosbridge_test_msgs:/home/nileshthakur/ament_ws/install/rosbridge_msgs:/home/nileshthakur/ament_ws/install/rosapi_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher:/home/nileshthakur/ament_ws/install/stretch_web_teleop:/home/nileshthakur/ament_ws/install/stretch_rtabmap:/home/nileshthakur/ament_ws/install/stretch_nav2:/home/nileshthakur/ament_ws/install/stretch_description:/home/nileshthakur/ament_ws/install/speech_recognition_msgs:/home/nileshthakur/ament_ws/install/sound_play_msgs:/home/nileshthakur/ament_ws/install/audio_common:/home/nileshthakur/ament_ws/install/sound_play:/home/nileshthakur/ament_ws/install/sllidar_ros2:/home/nileshthakur/ament_ws/install/rosbridge_suite:/home/nileshthakur/ament_ws/install/ros2_numpy:/home/nileshthakur/ament_ws/install/realsense2_description:/home/nileshthakur/ament_ws/install/realsense2_camera:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs:/home/nileshthakur/ament_ws/install/audio_play:/home/nileshthakur/ament_ws/install/audio_capture:/home/nileshthakur/ament_ws/install/audio_common_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble LD_LIBRARY_PATH=/home/nileshthakur/ament_ws/install/rosbridge_test_msgs/lib:/home/nileshthakur/ament_ws/install/rosbridge_msgs/lib:/home/nileshthakur/ament_ws/install/rosapi_msgs/lib:/home/nileshthakur/ament_ws/install/tf2_web_republisher/lib:/home/nileshthakur/ament_ws/install/stretch_web_teleop/lib:/home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib:/home/nileshthakur/ament_ws/install/sound_play_msgs/lib:/home/nileshthakur/ament_ws/install/realsense2_camera/lib:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs/lib:/home/nileshthakur/ament_ws/install/audio_play/lib:/home/nileshthakur/ament_ws/install/audio_capture/lib:/home/nileshthakur/ament_ws/install/audio_common_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/stretch_web_teleop
+[0.699s] -- Install configuration: ""
+[0.699s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/rosidl_interfaces/stretch_web_teleop
+[0.699s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.699s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.699s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.699s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__functions.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__functions.c
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__struct.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/move_to_pregrasp.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__struct.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__functions.h
+[0.700s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__functions.c
+[0.701s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_generator_c__visibility_control.h
+[0.701s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/text_to_speech.h
+[0.702s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/library_path.sh
+[0.702s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/library_path.dsv
+[0.703s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_generator_c.so
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_fastrtps_c.h
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.704s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_fastrtps_c.h
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_fastrtps_c.so
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/move_to_pregrasp.hpp
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__traits.hpp
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.hpp
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__struct.hpp
+[0.705s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__builder.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__traits.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__struct.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__builder.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_generator_cpp__visibility_control.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/text_to_speech.hpp
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.706s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_fastrtps_cpp.hpp
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/dds_fastrtps
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/dds_fastrtps
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_fastrtps_cpp.hpp
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_fastrtps_cpp.so
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.c
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_introspection_c.h
+[0.707s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.c
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_introspection_c.h
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_introspection_c.so
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_c.so
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_introspection_cpp.hpp
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.cpp
+[0.708s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_introspection_cpp.hpp
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.cpp
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_introspection_cpp.so
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_cpp.so
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/pythonpath.sh
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/pythonpath.dsv
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info
+[0.709s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/top_level.txt
+[0.709s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/PKG-INFO
+[0.709s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/dependency_links.txt
+[0.709s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/SOURCES.txt
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop
+[0.709s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_c.c
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/__init__.py
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/libstretch_web_teleop__rosidl_generator_py.so
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_fastrtps_c.c
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/__init__.py
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/_move_to_pregrasp_s.c
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/_move_to_pregrasp.py
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/__init__.py
+[0.710s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/_text_to_speech_s.c
+[0.711s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/_text_to_speech.py
+[0.711s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_introspection_c.c
+[0.744s] Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop'...
+[0.744s] Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action'...
+[0.744s] Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg'...
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_generator_py.so
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/action/MoveToPregrasp.idl
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/msg/TextToSpeech.idl
+[0.748s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/action/MoveToPregrasp.action
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/msg/TextToSpeech.msg
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info
+[0.749s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/top_level.txt
+[0.749s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/PKG-INFO
+[0.749s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/dependency_links.txt
+[0.749s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/SOURCES.txt
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/pinocchio_ik_solver.py
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/__init__.py
+[0.749s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/constants.py
+[0.750s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/text_to_speech_helpers.py
+[0.750s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/move_to_pregrasp_state.py
+[0.750s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/conversions.py
+[0.750s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/stretch_ik_control.py
+[0.793s] Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers'...
+[0.798s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/compressed_image_visualizer.py
+[0.798s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/configure_video_streams.py
+[0.798s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/move_to_pregrasp.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/navigation_camera.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/text_to_speech.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/text_to_speech_ui.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/navigation_camera.launch.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/web_interface.launch.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/gripper_camera.launch.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/multi_camera.launch.py
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/certificates
+[0.799s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/certificates/.gitkeep
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/compressed_image_visualizer.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/text_to_speech_ui.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/move_to_pregrasp.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/blank_image.png
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/navigation_camera.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/text_to_speech.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/configure_video_streams.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/gripper_camera.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/old_navigation_camera.py
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config/configure_video_streams_params.yaml
+[0.800s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config/text_to_speech_ui_history.txt
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps/map.yaml
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps/map.pgm
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/package_run_dependencies/stretch_web_teleop
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/parent_prefix_path/stretch_web_teleop
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/ament_prefix_path.sh
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/ament_prefix_path.dsv
+[0.801s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/path.sh
+[0.802s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/path.dsv
+[0.802s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.bash
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.sh
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.zsh
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.dsv
+[0.803s] -- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/package.dsv
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/packages/stretch_web_teleop
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cExport.cmake
+[0.803s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cExport-noconfig.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cExport.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cppExport.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cppExport.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cExport.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[0.804s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cExport.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cExport-noconfig.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cppExport.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cppExport.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cppExport-noconfig.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_pyExport.cmake
+[0.805s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_pyExport-noconfig.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake-extras.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_dependencies-extras.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_include_directories-extras.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_libraries-extras.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_targets-extras.cmake
+[0.806s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[0.807s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[0.807s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleopConfig.cmake
+[0.807s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleopConfig-version.cmake
+[0.807s] -- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/package.xml
+[0.807s] Invoked command in '/home/nileshthakur/ament_ws/build/stretch_web_teleop' returned '0': CMAKE_PREFIX_PATH=/home/nileshthakur/ament_ws/install/rosbridge_server:/home/nileshthakur/ament_ws/install/rosapi:/home/nileshthakur/ament_ws/install/rosbridge_library:/home/nileshthakur/ament_ws/install/rosbridge_test_msgs:/home/nileshthakur/ament_ws/install/rosbridge_msgs:/home/nileshthakur/ament_ws/install/rosapi_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher:/home/nileshthakur/ament_ws/install/stretch_web_teleop:/home/nileshthakur/ament_ws/install/stretch_rtabmap:/home/nileshthakur/ament_ws/install/stretch_nav2:/home/nileshthakur/ament_ws/install/stretch_description:/home/nileshthakur/ament_ws/install/speech_recognition_msgs:/home/nileshthakur/ament_ws/install/sound_play_msgs:/home/nileshthakur/ament_ws/install/audio_common:/home/nileshthakur/ament_ws/install/sound_play:/home/nileshthakur/ament_ws/install/sllidar_ros2:/home/nileshthakur/ament_ws/install/rosbridge_suite:/home/nileshthakur/ament_ws/install/ros2_numpy:/home/nileshthakur/ament_ws/install/realsense2_description:/home/nileshthakur/ament_ws/install/realsense2_camera:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs:/home/nileshthakur/ament_ws/install/audio_play:/home/nileshthakur/ament_ws/install/audio_capture:/home/nileshthakur/ament_ws/install/audio_common_msgs:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble LD_LIBRARY_PATH=/home/nileshthakur/ament_ws/install/rosbridge_test_msgs/lib:/home/nileshthakur/ament_ws/install/rosbridge_msgs/lib:/home/nileshthakur/ament_ws/install/rosapi_msgs/lib:/home/nileshthakur/ament_ws/install/tf2_web_republisher/lib:/home/nileshthakur/ament_ws/install/stretch_web_teleop/lib:/home/nileshthakur/ament_ws/install/speech_recognition_msgs/lib:/home/nileshthakur/ament_ws/install/sound_play_msgs/lib:/home/nileshthakur/ament_ws/install/realsense2_camera/lib:/home/nileshthakur/ament_ws/install/realsense2_camera_msgs/lib:/home/nileshthakur/ament_ws/install/audio_play/lib:/home/nileshthakur/ament_ws/install/audio_capture/lib:/home/nileshthakur/ament_ws/install/audio_common_msgs/lib:/usr/lib/x86_64-linux-gnu/gazebo-11/plugins:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/opt/openvdb_vendor/lib:/opt/ros/humble/lib /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/stretch_web_teleop

@@ -1,0 +1,238 @@
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_generator_c[0m
+[  2%] Built target stretch_web_teleop__cpp
+[ 12%] Built target stretch_web_teleop__rosidl_generator_c
+[ 12%] Built target ament_cmake_python_copy_stretch_web_teleop
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_introspection_cpp[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_fastrtps_cpp[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_cpp[0m
+[ 12%] Built target ament_cmake_python_copy_stretch_web_teleop_helpers
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_fastrtps_c[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_c[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_introspection_c[0m
+[ 23%] Built target stretch_web_teleop__rosidl_typesupport_introspection_cpp
+[ 41%] Built target stretch_web_teleop__rosidl_typesupport_cpp
+[ 43%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_cpp
+[ 53%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_c
+[ 64%] Built target stretch_web_teleop__rosidl_typesupport_c
+[ 74%] Built target stretch_web_teleop__rosidl_typesupport_introspection_c
+[ 74%] Built target stretch_web_teleop
+[ 76%] Built target stretch_web_teleop__py
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_generator_py[0m
+[ 84%] Built target stretch_web_teleop__rosidl_generator_py
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_c__pyext[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_fastrtps_c__pyext[0m
+[35m[1mConsolidate compiler generated dependencies of target stretch_web_teleop__rosidl_typesupport_introspection_c__pyext[0m
+[ 89%] Built target stretch_web_teleop__rosidl_typesupport_c__pyext
+[100%] Built target stretch_web_teleop__rosidl_typesupport_fastrtps_c__pyext
+[100%] Built target stretch_web_teleop__rosidl_typesupport_introspection_c__pyext
+running egg_info
+writing stretch_web_teleop.egg-info/PKG-INFO
+writing dependency_links to stretch_web_teleop.egg-info/dependency_links.txt
+writing top-level names to stretch_web_teleop.egg-info/top_level.txt
+reading manifest file 'stretch_web_teleop.egg-info/SOURCES.txt'
+writing manifest file 'stretch_web_teleop.egg-info/SOURCES.txt'
+running egg_info
+writing stretch_web_teleop_helpers.egg-info/PKG-INFO
+writing dependency_links to stretch_web_teleop_helpers.egg-info/dependency_links.txt
+writing top-level names to stretch_web_teleop_helpers.egg-info/top_level.txt
+[100%] Built target ament_cmake_python_build_stretch_web_teleop_egg
+reading manifest file 'stretch_web_teleop_helpers.egg-info/SOURCES.txt'
+writing manifest file 'stretch_web_teleop_helpers.egg-info/SOURCES.txt'
+[100%] Built target ament_cmake_python_build_stretch_web_teleop_helpers_egg
+-- Install configuration: ""
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/rosidl_interfaces/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__functions.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__functions.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__struct.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/move_to_pregrasp.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__struct.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__functions.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__functions.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_generator_c__visibility_control.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/text_to_speech.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/library_path.sh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/library_path.dsv
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_generator_c.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_fastrtps_c.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/move_to_pregrasp.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__traits.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__struct.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__builder.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__traits.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__struct.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__builder.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/text_to_speech.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/dds_fastrtps
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/dds_fastrtps
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_fastrtps_cpp.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_introspection_c.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_c.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/action/detail/move_to_pregrasp__type_support.cpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/include/stretch_web_teleop/stretch_web_teleop/msg/detail/text_to_speech__type_support.cpp
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_introspection_cpp.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_typesupport_cpp.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/pythonpath.sh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/pythonpath.dsv
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_c.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/__init__.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/libstretch_web_teleop__rosidl_generator_py.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/__init__.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/_move_to_pregrasp_s.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action/_move_to_pregrasp.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/__init__.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/_text_to_speech_s.c
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg/_text_to_speech.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/_stretch_web_teleop_s.ep.rosidl_typesupport_introspection_c.c
+Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop'...
+Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/action'...
+Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/msg'...
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop/stretch_web_teleop_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/libstretch_web_teleop__rosidl_generator_py.so
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/action/MoveToPregrasp.idl
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/msg/TextToSpeech.idl
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/action/MoveToPregrasp.action
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/msg/TextToSpeech.msg
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers-0.1.0-py3.10.egg-info/SOURCES.txt
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/pinocchio_ik_solver.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/__init__.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/constants.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/text_to_speech_helpers.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/move_to_pregrasp_state.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/conversions.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers/stretch_ik_control.py
+Listing '/home/nileshthakur/ament_ws/install/stretch_web_teleop/local/lib/python3.10/dist-packages/stretch_web_teleop_helpers'...
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/compressed_image_visualizer.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/configure_video_streams.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/move_to_pregrasp.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/navigation_camera.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/text_to_speech.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/lib/stretch_web_teleop/text_to_speech_ui.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/navigation_camera.launch.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/web_interface.launch.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/gripper_camera.launch.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/launch/multi_camera.launch.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/certificates
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/certificates/.gitkeep
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/compressed_image_visualizer.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/text_to_speech_ui.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/move_to_pregrasp.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/blank_image.png
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/navigation_camera.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/text_to_speech.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/configure_video_streams.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/gripper_camera.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/nodes/old_navigation_camera.py
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config/configure_video_streams_params.yaml
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/config/text_to_speech_ui_history.txt
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps/map.yaml
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/maps/map.pgm
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/package_run_dependencies/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/parent_prefix_path/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/ament_prefix_path.sh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/path.sh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/environment/path.dsv
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.bash
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.sh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.zsh
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/local_setup.dsv
+-- Installing: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/package.dsv
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/ament_index/resource_index/packages/stretch_web_teleop
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_cppExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cppExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cppExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleop__rosidl_typesupport_cppExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_pyExport.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/export_stretch_web_teleop__rosidl_generator_pyExport-noconfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_libraries-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/ament_cmake_export_targets-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleopConfig.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/cmake/stretch_web_teleopConfig-version.cmake
+-- Up-to-date: /home/nileshthakur/ament_ws/install/stretch_web_teleop/share/stretch_web_teleop/package.xml

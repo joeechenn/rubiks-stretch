@@ -1,0 +1,44 @@
+[0.489s] Invoking command in '/home/nileshthakur/ament_ws/build/ros2_numpy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/ros2_numpy -- -j16 -l16
+[2.002s] Built target ament_cmake_python_copy_ros2_numpy
+[2.002s] running egg_info
+[2.002s] writing ros2_numpy.egg-info/PKG-INFO
+[2.002s] writing dependency_links to ros2_numpy.egg-info/dependency_links.txt
+[2.002s] writing top-level names to ros2_numpy.egg-info/top_level.txt
+[2.002s] reading manifest file 'ros2_numpy.egg-info/SOURCES.txt'
+[2.002s] writing manifest file 'ros2_numpy.egg-info/SOURCES.txt'
+[2.002s] Built target ament_cmake_python_build_ros2_numpy_egg
+[2.018s] Invoked command in '/home/nileshthakur/ament_ws/build/ros2_numpy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --build /home/nileshthakur/ament_ws/build/ros2_numpy -- -j16 -l16
+[2.019s] Invoking command in '/home/nileshthakur/ament_ws/build/ros2_numpy': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/ros2_numpy
+[2.074s] -- Install configuration: ""
+[2.074s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/pythonpath.sh
+[2.074s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/pythonpath.dsv
+[2.074s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy-2.0.9-py3.10.egg-info
+[2.074s] -- Installing: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy-2.0.9-py3.10.egg-info/top_level.txt
+[2.074s] -- Installing: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy-2.0.9-py3.10.egg-info/PKG-INFO
+[2.074s] -- Installing: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy-2.0.9-py3.10.egg-info/dependency_links.txt
+[2.074s] -- Installing: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy-2.0.9-py3.10.egg-info/SOURCES.txt
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/image.py
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/__init__.py
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/point_cloud2.py
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/registry.py
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/geometry.py
+[2.075s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy/occupancy_grid.py
+[2.322s] Listing '/home/nileshthakur/ament_ws/install/ros2_numpy/local/lib/python3.10/dist-packages/ros2_numpy'...
+[2.322s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ament_index/resource_index/package_run_dependencies/ros2_numpy
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ament_index/resource_index/parent_prefix_path/ros2_numpy
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/ament_prefix_path.sh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/ament_prefix_path.dsv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/path.sh
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/environment/path.dsv
+[2.323s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/local_setup.bash
+[2.325s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/local_setup.sh
+[2.325s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/local_setup.zsh
+[2.326s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/local_setup.dsv
+[2.326s] -- Installing: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/package.dsv
+[2.326s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ament_index/resource_index/packages/ros2_numpy
+[2.326s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/cmake/ament_cmake_export_dependencies-extras.cmake
+[2.326s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/cmake/ros2_numpyConfig.cmake
+[2.327s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/cmake/ros2_numpyConfig-version.cmake
+[2.327s] -- Up-to-date: /home/nileshthakur/ament_ws/install/ros2_numpy/share/ros2_numpy/package.xml
+[2.340s] Invoked command in '/home/nileshthakur/ament_ws/build/ros2_numpy' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/nileshthakur/ament_ws/install/tf2_web_republisher_py:/home/nileshthakur/ament_ws/install/stretch_simulation:/home/nileshthakur/ament_ws/install/stretch_ros_tutorials:/home/nileshthakur/ament_ws/install/stretch_joint_reader:/home/nileshthakur/ament_ws/install/stretch_funmap:/home/nileshthakur/ament_ws/install/stretch_calibration:/home/nileshthakur/ament_ws/install/stretch_demos:/home/nileshthakur/ament_ws/install/stretch_deep_perception:/home/nileshthakur/ament_ws/install/stretch_core:/home/nileshthakur/ament_ws/install/respeaker_ros2:/home/nileshthakur/ament_ws/install/hello_helpers:/opt/ros/humble /usr/bin/cmake --install /home/nileshthakur/ament_ws/build/ros2_numpy

@@ -1,0 +1,26 @@
+running egg_info
+writing ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/PKG-INFO
+writing dependency_links to ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/dependency_links.txt
+writing entry points to ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/entry_points.txt
+writing requirements to ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/requires.txt
+writing top-level names to ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/top_level.txt
+reading manifest file '../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/SOURCES.txt'
+writing manifest file '../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info/SOURCES.txt'
+running build
+running build_py
+running install
+running install_lib
+running install_data
+running install_egg_info
+removing '/home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/python3.10/site-packages/stretch_ros_tutorials-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/stretch_ros_tutorials/stretch_ros_tutorials.egg-info to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/python3.10/site-packages/stretch_ros_tutorials-0.0.0-py3.10.egg-info
+running install_scripts
+Installing avoider script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing marker script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing move script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing multipoint_command script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing scan_filter script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing stow_command script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing tf_broadcaster script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+Installing tf_listener script to /home/nileshthakur/ament_ws/install/stretch_ros_tutorials/lib/stretch_ros_tutorials
+writing list of installed files to '/home/nileshthakur/ament_ws/build/stretch_ros_tutorials/install.log'
