@@ -66,12 +66,15 @@ ALLOWED_JOINTS = {
     'joint_gripper_finger_left', 'joint_head_pan', 'joint_head_tilt',
 }
 LIMITS = {'joint_lift': (0.15, 1.09), 'wrist_extension': (0.0, 0.50),
-          'joint_wrist_yaw': (-1.75, 4.0), 'joint_wrist_roll': (-3.1, 3.1)}
+          'joint_wrist_yaw': (-1.75, 4.0), 'joint_wrist_roll': (-3.135, 3.135),
+          'joint_wrist_pitch': (-1.57, 0.5),
+          'joint_head_pan': (-3.9, 1.5), 'joint_head_tilt': (-1.53, 0.79)}
 
 # Per-camera settings. params = (canny lo, canny hi, min area, max area) for cube_contour.
 HEAD = dict(
     label='head', node='camera', rotate=True, spread_m=0.04,
-    launch=['d435i_high_resolution.launch.py'],
+    # high resolution so the cube's stickers are big enough; no pointcloud (bandwidth)
+    launch=['d435i_high_resolution.launch.py', 'pointcloud.enable:=false'],
     color='/camera/color/image_raw', info='/camera/color/camera_info',
     depth='/camera/aligned_depth_to_color/image_raw', depth_info=None,
     params=(40, 120, 40, 3000))
@@ -105,6 +108,15 @@ def build_parser(description=None):
                    help='stickers the detector must really see to trust a detection')
     p.add_argument('--confirm', type=int, default=3,
                    help='consistent detections averaged per stage')
+    p.add_argument('--no-search', dest='search', action='store_false',
+                   help='do not extend the arm to look for the cube; just wait for it')
+    p.add_argument('--search-step', type=float, default=0.05,
+                   help='arm extension step while searching for the cube (m)')
+    p.add_argument('--search-look', type=float, default=1.5,
+                   help='seconds to look for the cube at each search step')
+    p.add_argument('--min-cam-dist', type=float, default=0.18,
+                   help='ignore detections closer than this to the camera (m); the cube is '
+                        'never that close in the start pose, so these are false hits')
     p.add_argument('--use-yaw', action='store_true',
                    help='also use wrist yaw for sideways correction (pointing down it only '
                         'reaches a few cm and needs big yaw swings; off by default)')
@@ -320,6 +332,8 @@ class CubeApproach(hm.HelloNode):
                         z, how = zd, 'depth'
         if z is None:                              # sticker size gives the distance
             z = fx * STICKER_PITCH_M / pitch
+        if z < self.args.min_cam_dist:
+            return None, view, grid, f'false hit {z:.2f} m from the camera'
 
         def to_cam(px, py):
             return np.array([(px - cx) * z / fx, (py - cy) * z / fy, z, 1.0])
@@ -340,6 +354,10 @@ class CubeApproach(hm.HelloNode):
         edge = (T @ to_cam(*b_px))[:2] - (T @ to_cam(*a_px))[:2]
         yaw = math.atan2(edge[1], edge[0])
         self.last_yaw = (yaw + math.pi / 4) % (math.pi / 2) - math.pi / 4
+        # keep the frame + camera pose so callers can sample the cube's colors later
+        self.last_shot = dict(frame=frame, K=np.array(info.k).reshape(3, 3), T=T,
+                              cam=cam['label'], pitch_px=pitch, depth=msgs.get('depth'),
+                              depth_info=msgs.get('depth_info'))
         return p, view, grid, f'{kind}, {how} z={z:.2f} m'
 
     def find_cube(self, cam, stop=True, timeout=None):
@@ -410,6 +428,33 @@ class CubeApproach(hm.HelloNode):
         cv2.imshow(WIN, view)
         if cv2.waitKey(1) & 0xFF == ord('q'):
             raise KeyboardInterrupt
+
+    def search_cube(self):
+        """Look for the cube; if it isn't in view, step the arm out (and back) until it is.
+
+        The wrist camera looks straight down, so extending the arm sweeps its view along
+        the arm's line. Sweeps back and forth between the extension limits until found.
+        """
+        a = self.args
+        log = self.get_logger()
+        if not a.search or a.dry_run:
+            return self.find_cube(WRIST, stop=False)
+        lo, hi = LIMITS['wrist_extension']
+        ext = self.joint('wrist_extension')
+        direction = 1.0
+        while rclpy.ok():
+            cube = self.find_cube(WRIST, stop=False, timeout=a.search_look)
+            if cube is not None:
+                return cube
+            nxt = ext + direction * a.search_step
+            if not lo <= nxt <= hi:                # hit a limit: sweep the other way
+                direction = -direction
+                nxt = ext + direction * a.search_step
+            ext = float(np.clip(nxt, lo, hi))
+            log.info(f'cube not in view; searching: arm extension {ext:.2f} m')
+            self.move_arm({'wrist_extension': ext})
+            time.sleep(0.3)                        # let the view settle after the move
+        raise KeyboardInterrupt
 
     # ---------- planning: cube point -> lift / extension / yaw ----------
     def tf(self, frame):
@@ -534,7 +579,7 @@ class CubeApproach(hm.HelloNode):
         if a.use_head:
             cube = self.find_cube(HEAD)
         else:
-            cube = self.find_cube(WRIST, stop=False)   # keep the D405 on for the fine step
+            cube = self.search_cube()                 # keeps the D405 on for the fine step
         self.execute(self.plan(cube, a.coarse_clearance),
                      'coarse (%s camera)' % ('head' if a.use_head else 'wrist'))
 

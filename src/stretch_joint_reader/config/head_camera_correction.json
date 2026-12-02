@@ -1,0 +1,53 @@
+{
+  "T_corr": [
+    [
+      0.999944,
+      0.009488,
+      0.004759,
+      -0.011002
+    ],
+    [
+      -0.009603,
+      0.999648,
+      0.024738,
+      0.009186
+    ],
+    [
+      -0.004522,
+      -0.024783,
+      0.999683,
+      -0.027147
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "frame": "camera_color_optical_frame",
+  "created": "2026-12-02 12:15:03",
+  "fit_faces": 20,
+  "test_faces": 4,
+  "pitch_px": 55.2,
+  "fit": {
+    "before_px": 57.8,
+    "after_px": 18.9,
+    "before_stickers": 1.05,
+    "after_stickers": 0.34
+  },
+  "test": {
+    "before_px": 63.0,
+    "after_px": 31.4,
+    "before_stickers": 1.14,
+    "after_stickers": 0.57
+  },
+  "correction": {
+    "rotation_deg": 1.54,
+    "translation_mm": [
+      -11.0,
+      9.2,
+      -27.1
+    ]
+  }
+}
