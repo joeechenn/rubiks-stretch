@@ -986,6 +986,8 @@ class CubeMap(CubeTwist):
     def place_back(self, grasp):
         """5. Put the cube back exactly where it was picked (same joint values)."""
         a, log = self.args, self.get_logger()
+        if getattr(self, 'placed', False):               # a subclass already placed it
+            return
         if not a.place:
             log.info('--no-place: still holding the cube')
             return

@@ -59,6 +59,30 @@ The camera must work in dim light, so don't rely on adding light. Tuned on 50 di
 
 `cube_scanner.py` scans the six faces (SPACE per face, order F R B L U D) and shows the unfolded cube. It labels each sticker by the nearest face-center chromaticity (brightness-independent), so it needs no fixed color thresholds, and outputs a 54-letter URFDLB facelet string. Tested on synthetic cubes only. The grid orientation is only resolved within +/-45 degrees, so hold faces roughly upright. Planned: a labeled held-out set, a learned detector if the geometric one stays unreliable, and the solver.
 
+## Cube moves and fixture status (as of 2026-12-03)
+
+All of these scripts live in `stretch_joint_reader/stretch_joint_reader/`, import each other by plain module name (run them from that directory or with it on `PYTHONPATH`), and never move the drive base.
+
+- `fixture_tag.py`: finds the fixture by its ArUco tag (`DICT_4X4_1000`, ID 957, 55 mm) with the wrist camera and D405 depth. The cube sits on top of the tag, so the tag is only visible while the cube is held. `--watch` prints the tag pose; `--aim` moves the empty gripper above it.
+- `cube_to_fixture.py`: picks the cube wherever it is, then finds the tag and places the cube on it. Placed it 11–16 mm from the tag center on the robot.
+- `cube_tumble.py`: maps all six faces by tipping the cube and reading each new top face with the wrist camera.
+- `cube_moves.py --moves "U R' F2" [--restore] [--state <54>] [--dry-run]`: performs moves, built from these primitives:
+  - TWIST: grip the top layer while the fixture holds the lower two, then wrist-roll it.
+  - PICK: grip the whole cube from above and lift it.
+  - SPIN: wrist-roll the held cube.
+  - TIP: pitch the wrist from down to level, so the cube rolls 90°, then set it down.
+  - LOOK: re-find the cube with the wrist camera.
+
+  The cube's orientation is tracked rather than reset after each move, and each tip is predicted from the URDF wrist-pitch axis. `apply_moves` / `parse_moves` / `plan_reorient` are pure and tested offline.
+- `head_align.py`: compares the fixture tag with the gripper's 6x6 markers in one head-camera image, so the head calibration error cancels. `--probe` runs it standalone.
+
+Hard-won facts:
+- Before a tip, the fingers must close along the wrist pitch axis. Otherwise a finger ends up under the cube after the tip, which is the likely cause of the tumble dropping the cube at tip 5. `cube_moves.py` enforces this and follows a ±90° spin with a set-down and regrip.
+- The fixture is 1–3 cm off the arm line. When pitched down, the wrist yaw reaches only ±2.3 cm sideways. Once the gripper is level, a ~2° yaw moves the cube about 1 cm.
+- While the cube hovers over the fixture, the held cube and gripper hide the tag from the head camera. So far the head check has only ever seen wrist marker 133.
+
+**Open problem:** `cube_moves.py --moves F` failed twice on the robot at the post-tip set-down. TF said the held cube was within 1 mm of the seat. Even so, the cube landed perched 1.6 cm high and yawed −12° the first time, and fell off onto the table the second time. The unconfirmed hypothesis is that the level-held cube pivots in the fingers: it is gripped 12 mm below its top, with its center about 16 mm past the fingertips. The proposed next step is a hold-level test with a head-camera photo before more live moves. `--tip-pitch` exists to compensate once the sag is measured.
+
 ## Architecture notes
 
 **`cube_vision` is not a ROS package.** It has no `package.xml` or `setup.py`, so colcon ignores it and nothing on the robot side imports it yet. Tests and `scripts/draw_grid.py` find it through the cwd or `sys.path`. `color_classifier.py`, `facelet.py`, `test_detector.py` and `test_facelet.py` are empty placeholders for the planned color-classification and facelet stages.

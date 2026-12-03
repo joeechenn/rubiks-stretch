@@ -39,6 +39,7 @@ import cv2
 import numpy as np
 import rclpy
 
+import fixture_tag
 from cube_approach import LIMITS, WRIST
 from cube_map import (FACE_ORDER, HALF_M, OPPOSITE_COLOR, PALETTE, CubeMap, count_problems,
                       cube_is_valid, facelet_string, parse_args as map_args)
@@ -232,6 +233,19 @@ class CubeTumble(CubeMap):
         near = z[(z >= edges[k] - 0.006) & (z <= edges[k + 1] + 0.006)]
         return float(np.median(near)), int(len(near))
 
+    def locate_fixture(self, expected_xy):
+        """Fixture seat from its ArUco tag (cube held, so the fixture is empty):
+        (seat xy, top surface z) or None."""
+        log = self.get_logger()
+        pose = fixture_tag.look_for_fixture(self, expected_xy, log)
+        if pose is None:
+            log.warn('fixture tag not found; keeping the previous fixture position')
+            return None
+        c, yaw, side = pose
+        log.info(f'fixture tag at ({c[0]:+.3f}, {c[1]:+.3f}, {c[2]:+.3f}) m, '
+                 f'side {side * 1000:.0f} mm')
+        return c[:2].copy(), float(c[2])
+
     def put_down(self, spot_xy, table_z):
         """Lower the held cube onto the table over spot_xy (arm only), release, back off.
         Returns the cube's resting pose (center origin, flat)."""
@@ -320,18 +334,25 @@ class CubeTumble(CubeMap):
         top0 = self.T_bc0[:3, 3] + [0, 0, HALF_M]
 
         # Every tip puts the cube back on the fixture: the arm can always reach it from
-        # above (a spot beside it could not be regripped without the base), and its top
-        # surface is known exactly - the cube's bottom when it was first picked.
-        spot = top0[:2]
-        self.table_z = top0[2] - 2 * HALF_M                # fixture top = the surface
+        # above (a spot beside it could not be regripped without the base). The seat is
+        # the fixture's ArUco tag (the cube sits centered on it), read now while the
+        # fixture is empty; the cube's starting pose is the fallback.
+        spot, table_z = top0[:2].copy(), top0[2] - 2 * HALF_M
+        found = self.locate_fixture(top0[:2])
+        if found is not None:
+            spot, table_z = found
+        self.table_z = table_z                            # floor for every move below
         log.info(f'setting the cube back on the fixture after every tip '
-                 f'(fixture top at {self.table_z:.3f} m)')
-        table_z = self.table_z
+                 f'(seat ({spot[0]:+.3f}, {spot[1]:+.3f}), top at {table_z:.3f} m)')
         self.tip(0.0)
 
         # tips 1-4 (one ring), roll 90, tips 5-8 (the other ring)
         for k in range(1, 9):
             if k > 1:
+                found = self.locate_fixture(spot)         # fixture empty again: re-aim
+                if found is not None:
+                    spot, table_z = found
+                    self.table_z = table_z
                 self.tip(0.0)                             # cube swings outward; put_down retracts
             rest = self.put_down(spot, table_z)
             label = f'tip {k}'
@@ -378,8 +399,29 @@ class CubeTumble(CubeMap):
                 target = cand
                 break
         self.move_arm({'joint_lift': a.show_lift})       # clear of everything before moving over
-        self.grasp_pose['joint_wrist_roll'] = float(np.clip(target, -3.135, 3.135))
-        self.grasp_pose['joint_wrist_yaw'] = 0.0
+        self.move_arm({'joint_wrist_roll': float(np.clip(target, -3.135, 3.135))})
+        self.settle(0.4)
+        found = self.locate_fixture(spot)
+        if found is not None:
+            spot, table_z = found
+            self.table_z = table_z
+        self.ui.step('place', 'placing the cube on the fixture tag')
+        # aim the held cube (not the grasp point) at the tag's center
+        T = self.held_cube()
+        off = T[:2, 3] - self.tf('link_grasp_center')[:2, 3]
+        seat_top = np.r_[spot - off, table_z + 2 * HALF_M]
+        self.execute(self.plan(seat_top, a.clearance), 'over the fixture tag')
+        self.settle(0.4)
+        T = self.held_cube()
+        self.move_arm({'joint_lift': self.joint('joint_lift')
+                       + (table_z + a.drop_gap - (T[2, 3] - HALF_M))})
+        self.settle(0.5)
+        err = 1000 * np.linalg.norm(self.held_cube()[:2, 3] - spot)   # before letting go
+        self.move_arm({'joint_gripper_finger_left': a.open})
+        self.settle(0.8)
+        self.move_arm({'joint_lift': self.joint('joint_lift') + a.clearance})
+        log.info(f'cube placed on the fixture tag (aim error {err:.0f} mm)')
+        self.placed = True                                # done here; skip the joint replay
         log.info(f'images and state saved in {out_dir}')
 
 
