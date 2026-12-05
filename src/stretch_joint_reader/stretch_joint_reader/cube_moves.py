@@ -136,6 +136,39 @@ def apply_moves(state, moves):
     return ''.join(s)
 
 
+# ---------- colors and expected views (pure) ----------
+# Western color scheme as directions (face_axes convention: R = U x F)
+_COLOR_DIR = {'white': (0, 0, 1), 'yellow': (0, 0, -1), 'green': (0, 1, 0),
+              'blue': (0, -1, 0), 'red': (-1, 0, 0), 'orange': (1, 0, 0)}
+
+
+def face_colors(up, front):
+    """{face letter: color} for a standard (Western) cube held with `up` on top and
+    `front` facing the robot. E.g. blue up, orange front -> R white, L yellow."""
+    U, F = np.array(_COLOR_DIR[up], float), np.array(_COLOR_DIR[front], float)
+    if abs(U @ F) > 0.5:
+        raise ValueError(f'{up} and {front} are not adjacent faces')
+    Rv = np.cross(U, F)
+    by_dir = {tuple(np.rint(v).astype(int)): c for c, v in _COLOR_DIR.items()}
+    col = lambda v: by_dir[tuple(np.rint(v).astype(int))]
+    return {'U': up, 'F': front, 'R': col(Rv), 'D': col(-U), 'B': col(-F), 'L': col(-Rv)}
+
+
+def expected_top(state, colors, R, axes, ref_yaw):
+    """Colors the camera should see on the face that is up: {(i, j): color} laid out
+    like CubeTopMoves.read_top (i/j along base x/y rotated by -ref_yaw)."""
+    f = face_up(R, axes)
+    n, right, down = (np.asarray(v, float) for v in axes[f])
+    cr, sr = math.cos(-ref_yaw), math.sin(-ref_yaw)
+    out = {}
+    for r in range(3):
+        for c in range(3):
+            p = R @ (right * (c - 1) + down * (r - 1))
+            x, y = p[0] * cr - p[1] * sr, p[0] * sr + p[1] * cr
+            out[(int(round(x)), int(round(y)))] = colors[state[9 * FACES.index(f) + 3 * r + c]]
+    return f, out
+
+
 # ---------- reorientation planning (pure) ----------
 TIP_COST = 10
 SPIN_COST = {1: 6, -1: 6, 2: 2}          # +-90 also needs a set-down and regrip
@@ -184,8 +217,8 @@ def tip_quality(R, R_tip):
 # ---------- node ----------
 def parse_args():
     argv = sys.argv[1:]
-    extra = {'--moves': '', '--state': ''}
-    flags = {'--restore': False, '--no-head-check': False}
+    extra = {'--moves': '', '--state': '', '--start-colors': ''}
+    flags = {'--restore': False, '--no-head-check': False, '--setup-only': False}
     own = {'--tip-pitch': 0.0, '--seat-tol': 0.010}
     gap_given = '--drop-gap' in argv
     for k in list(own):
@@ -206,10 +239,17 @@ def parse_args():
     a = tumble_args()
     a.moves = parse_moves(extra['--moves'])
     a.state = extra['--state'].strip()
+    a.start_colors = None
+    if extra['--start-colors']:                    # e.g. "blue,orange" = up,front
+        up, front = (x.strip().lower() for x in extra['--start-colors'].split(','))
+        a.start_colors = face_colors(up, front)
+        if not a.state:
+            a.state = ''.join(f * 9 for f in FACES)  # a solved cube
     if a.state and (len(a.state) != 54 or set(a.state) - set(FACES)):
         raise SystemExit('--state must be 54 letters of URFDLB (cube_tumble.py output)')
     a.restore = flags['--restore']
     a.head_check = not flags['--no-head-check']
+    a.setup_only = flags['--setup-only']   # bring each face up, do not turn it
     a.twist_depth = 0.009                                # middle of the 19 mm top layer
     a.tip_pitch = own['--tip-pitch']
     a.seat_tol = own['--seat-tol']
@@ -313,8 +353,13 @@ class CubeMoves(CubeTumble):
             C2 = P[:2] + np.array([[c_, -s_], [s_, c_]]) @ v
             ext = self.joint('wrist_extension') + float((spot - C2) @ d)
             yaw = self.joint('joint_wrist_yaw') + s * delta
-            if not LIMITS['wrist_extension'][0] <= ext <= LIMITS['wrist_extension'][1]:
+            lo, hi = LIMITS['wrist_extension']
+            if not lo - 0.02 <= ext <= hi + 0.02:
                 raise RuntimeError(f'{label}: the fixture needs arm extension {ext:.2f} m')
+            if not lo <= ext <= hi:                       # just out of reach: use the limit
+                log.warn(f'{label}: fixture is {abs(ext - np.clip(ext, lo, hi)) * 1000:.0f} mm '
+                         f'beyond the arm\'s reach; placing at the limit')
+                ext = float(np.clip(ext, lo, hi))
             self.move_arm({'wrist_extension': ext,
                            'joint_wrist_yaw': float(np.clip(yaw, *LIMITS['joint_wrist_yaw']))})
             self.settle(0.4)
@@ -504,10 +549,51 @@ class CubeMoves(CubeTumble):
                     break
         raise RuntimeError(f'{label}: could not get face {face} on top')
 
+    def validate(self, state, label, moved):
+        """Compare the top face the camera sees with what the cube state predicts."""
+        from cube_top_moves import CubeTopMoves
+        log = self.get_logger()
+        ref = float(getattr(self, 'cube_yaw', 0.0) or 0.0)
+        up, exp = expected_top(state, self.args.start_colors, self.rest[:3, :3], self.axes, ref)
+        seen = CubeTopMoves.read_top(self, since=time.time() - 20.0, ref_yaw=ref)
+        log.info(f'{label}: CHECK expected {up} ({self.args.start_colors[up]}) on top: '
+                 f'{CubeTopMoves.fmt_layout(exp)}  seen: {CubeTopMoves.fmt_layout(seen)}')
+        if not seen:
+            log.warn(f'{label}: CHECK could not read the top face')
+            return
+        ok = sum(seen.get(k) == v for k, v in exp.items())
+        center_ok = seen.get((0, 0)) == exp[(0, 0)]
+        verdict = ('CORRECT' if center_ok and ok >= 8 else
+                   'WRONG FACE on top' if not center_ok else 'face right, pattern off')
+        log.info(f'{label}: CHECK {verdict}: {moved} move -> {self.args.start_colors[up]} '
+                 f'center {"ok" if center_ok else "NOT seen"}, {ok}/9 stickers match')
+
     def do_move(self, face, q, label):
+        from cube_top_moves import CubeTopMoves, match, turn_layout
+        log = self.get_logger()
         self.bring_up(face, label)
+        if self.args.setup_only:                          # set-up only: no turn
+            self.look(label)
+            log.info(f'{label}: set-up done, face {face} should be on top (not turned)')
+            return
+        # read the (now top) face, turn it, read it again: its colors must have rotated
+        ref = float(getattr(self, 'cube_yaw', 0.0) or 0.0)
+        before = CubeTopMoves.read_top(self, since=time.time() - 30.0, ref_yaw=ref)
+        log.info(f'{label}: {face} face (on top) before  {CubeTopMoves.fmt_layout(before)}')
         self.twist(q, label)
+        t1 = time.time()
         self.look(label)                                  # did the whole cube shift?
+        after = CubeTopMoves.read_top(self, since=t1, ref_yaw=ref)
+        log.info(f'{label}: {face} face (on top) after   {CubeTopMoves.fmt_layout(after)}')
+        if before and after:
+            ok, n = match(turn_layout(before, q), after)
+            same, _ = match(before, after)
+            verdict = ('turn verified' if n >= 5 and ok >= n - 1 and ok > same else
+                       'face UNCHANGED - the layer did not turn' if same >= n - 1 else
+                       'unclear') + f' ({ok}/{n} as expected, {same}/{n} unchanged)'
+        else:
+            verdict = 'could not read the face to check'
+        log.info(f'{label}: {verdict}')
 
     def restore(self):
         """U on top, F toward the robot (the starting orientation)."""
@@ -573,9 +659,11 @@ class CubeMoves(CubeTumble):
                 label = f'move {k}/{len(a.moves)} {move_name(f, q)}'
                 log.info(f'--- {label} ---')
                 self.do_move(f, q, label)
-                if state:
+                if state and not a.setup_only:
                     state = apply_moves(state, [(f, q)])
                     log.info(f'{label}: state {state}')
+                if a.start_colors and state:
+                    self.validate(state, label, f)
             log.info(f'done: {names}. Now ' + self.describe(self.rest[:3, :3]))
             if a.restore:
                 self.restore()

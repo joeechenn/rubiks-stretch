@@ -556,7 +556,7 @@ def parse_args():
     p.add_argument('--ui-port', type=int, default=8765, help='port for the web UI')
     p.add_argument('--ui-host', default='127.0.0.1',
                    help='address for the web UI (default: this computer only)')
-    p.add_argument('--grasp-depth', type=float, default=0.012,
+    p.add_argument('--grasp-depth', type=float, default=0.0095,
                    help='grasp-center depth below the cube top face (m)')
     p.add_argument('--open', type=float, default=0.5, help='gripper open (finger rad)')
     p.add_argument('--close', type=float, default=-0.15, help='gripper close (finger rad)')

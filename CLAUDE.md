@@ -61,7 +61,7 @@ The camera must work in dim light, so don't rely on adding light. Tuned on 50 di
 
 ## Cube moves and fixture status (as of 2026-12-03)
 
-All of these scripts live in `stretch_joint_reader/stretch_joint_reader/`, import each other by plain module name (run them from that directory or with it on `PYTHONPATH`), and never move the drive base.
+All of these scripts live in `stretch_joint_reader/stretch_joint_reader/`, and import each other by plain module name (run them from that directory or with it on `PYTHONPATH`). The only drive-base motion is `CubeApproach.shift_base()`. It translates the base forward or back, never rotating it, to move the gripper sideways across the arm's line, which the arm can't reach. Each move is capped at `--max-base` (6 cm), and `--no-base` turns it off.
 
 - `fixture_tag.py`: finds the fixture by its ArUco tag (`DICT_4X4_1000`, ID 957, 55 mm) with the wrist camera and D405 depth. The cube sits on top of the tag, so the tag is only visible while the cube is held. `--watch` prints the tag pose; `--aim` moves the empty gripper above it.
 - `cube_to_fixture.py`: picks the cube wherever it is, then finds the tag and places the cube on it. Placed it 11–16 mm from the tag center on the robot.
@@ -79,9 +79,35 @@ All of these scripts live in `stretch_joint_reader/stretch_joint_reader/`, impor
 Hard-won facts:
 - Before a tip, the fingers must close along the wrist pitch axis. Otherwise a finger ends up under the cube after the tip, which is the likely cause of the tumble dropping the cube at tip 5. `cube_moves.py` enforces this and follows a ±90° spin with a set-down and regrip.
 - The fixture is 1–3 cm off the arm line. When pitched down, the wrist yaw reaches only ±2.3 cm sideways. Once the gripper is level, a ~2° yaw moves the cube about 1 cm.
+- The sideways error is fixed with the base, but only closed-loop: after every base move, the wrist camera re-measures the cube (before a grip) or the tag (before a place). Small base moves undershoot; a commanded 20 mm moved about 14 mm. When odometry was trusted on its own, the cube landed off the tag.
+- When placing, `cube_to_fixture.py` measures the cube-vs-tag yaw and centers the base before any wrist roll. The camera turns with the roll, so the tag usually leaves the view afterwards. The yaw error is measured with the tag and the fingers in one wrist image, so the roll's zero error cancels. When fingertip marker 201 (6x6) matches the arm model, it refines the finger direction. The other fingertip marker is unreliable. A turn is predicted around the roll axis, because the grip is off-center.
+- `position_cache.py` stores in `cube_dataset/position_cache.json` the arm extensions at which the cube and the tag were last seen, and both searches look there first.
+- On 2026-12-05, `cube_to_fixture.py --rotate 90` with the base correction placed the cube 3 mm from the tag center in 34 s. Without the base correction it was 10–23 mm, and runs took about 55 s before caching.
 - While the cube hovers over the fixture, the held cube and gripper hide the tag from the head camera. So far the head check has only ever seen wrist marker 133.
 
-**Open problem:** `cube_moves.py --moves F` failed twice on the robot at the post-tip set-down. TF said the held cube was within 1 mm of the seat. Even so, the cube landed perched 1.6 cm high and yawed −12° the first time, and fell off onto the table the second time. The unconfirmed hypothesis is that the level-held cube pivots in the fingers: it is gripped 12 mm below its top, with its center about 16 mm past the fingertips. The proposed next step is a hold-level test with a head-camera photo before more live moves. `--tip-pitch` exists to compensate once the sag is measured.
+The post-tip set-down that failed on 2026-12-03 has worked since 2026-12-05. That day, every set-up in `cube_moves.py --setup-only` succeeded on the robot: R, F, U, B, L and D, each a 90° spin plus set-down and regrip, followed by a tip.
+
+## Vision, moves and scan status (as of 2026-12-05)
+
+- **Wrist camera calibration:** `wrist_cam_calib.py` views the fixture tag from about 26 arm poses and solves for the D405 mounting correction, saved to `config/wrist_camera_correction.json`. With the fixture empty it found a 6.2° rotation about the optical axis, which is the uncalibrated wrist-roll zero. Every `CubeApproach.tf()` lookup of the wrist optical frame applies it; `--no-wrist-corr` turns it off. Before it, readings of the cube from near and far differed by about 28 mm; after it, they agree within 4 mm. Redo it if the camera or roll is serviced.
+- `tag_calib.py`: measures the remaining bias between the place-step tag reading and a straight-down reading, saved as `tag_bias` in `position_cache.json` and applied by `cube_to_fixture.py`. After the camera calibration the bias was about (+2, −6) mm. The table-tag step uses ID 75, which has since been removed, so that step now just reports the tag missing.
+- **Pick (`cube_approach.py` / `cube_pick.py`):**
+  - Grips at the middle of the top row, `--grasp-depth` 9.5 mm.
+  - Centers the gripper from close range: arm extension along its line, base forward or back across it.
+  - Squares the fingers to the cube faces with the wrist roll (`align_fingers`).
+  - `recheck_cube()` ignores close-range readings that jump more than 15 mm, which happened when the grid fit landed on the wrong sticker.
+- `held_cube.py`: measures the held cube's tilt and bottom offset from the D405 depth of its top face. `cube_to_fixture.py` aims the measured bottom at the seat.
+- `cube_top_moves.py --moves "U U' U2"`: top-layer moves only. Each move reads the top face before and after and checks that the colors rotated as expected. "Turn verified, 8/8" on the robot. From above, a top-layer turn looks the same as a whole-cube spin.
+- **`cube_moves.py`:**
+  - `--start-colors "blue,orange"` takes the up and front colors of a solved cube and derives the rest from the Western color scheme.
+  - `--setup-only` brings each face to the top without turning it.
+  - After every move it compares the top face the camera sees with the predicted state.
+  - A full F (tip plus turn) was verified 8/8.
+  - About 70 s per set-up, 42 s when only a tip is needed.
+- **`cube_scan5.py`:** reads U, R, F, L and B from above, using the tested set-ups, and infers D with `cube_map.infer_bottom`. It has a live page at http://localhost:8765 (`cube_map_ui.MapUI`). If a just-set-down face can't be detected (an all-white face on the white table), it samples colors at the predicted position. Known issues from the last scrambled run:
+  - A face found only by the solid-color blob detector can fail to read.
+  - Red and orange get confused. That run read two orange centers; joint color clustering, as in `cube_tumble.classify_all`, would fix it.
+  - The cube drifts slowly along the arm across set-downs, because the fixture tag is not found while the cube is held.
 
 ## Architecture notes
 

@@ -43,7 +43,7 @@ def parse_args():
     p.add_argument('--twist-depth', type=float, default=0.009,
                    help='grasp-center depth below the top face for the twist (m); '
                         '0.009 = middle of the 19 mm top layer')
-    p.add_argument('--grasp-depth', type=float, default=0.012,
+    p.add_argument('--grasp-depth', type=float, default=0.0095,
                    help='grasp-center depth below the top face for the final pick (m)')
     p.add_argument('--open', type=float, default=0.5, help='gripper open (finger rad)')
     p.add_argument('--close', type=float, default=-0.15,

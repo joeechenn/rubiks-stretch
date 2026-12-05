@@ -22,16 +22,19 @@ is rejected by cube_approach.move_arm().
 import sys
 import time
 
+import math
+
 import rclpy
 
-from cube_approach import CubeApproach, build_parser
+from cube_approach import LIMITS, CubeApproach, build_parser
 
 CUBE_SIZE_M = 0.057
 
 
 def parse_args():
     p = build_parser(__doc__.split('\n')[0])
-    p.add_argument('--grasp-depth', type=float, default=0.012,
+    p.set_defaults(pitch=-1.57)                    # roll axis vertical: roll = cube yaw
+    p.add_argument('--grasp-depth', type=float, default=0.0095,
                    help='grasp-center depth below the cube top face when closing (m). With '
                         'D405 depth the top is measured directly; 0.012 grips the upper part '
                         'of the cube, clear of the fixture under it')
@@ -44,6 +47,34 @@ def parse_args():
 
 
 class CubePick(CubeApproach):
+    def align_fingers(self, tol_deg=1.0, tries=3):
+        """Wrist-roll so the fingers close flat on two cube faces (not across a corner at
+        an angle). The cube's yaw and the fingertip line are both measured through the
+        wrist chain, so an error in the roll's zero cancels. Re-measures after each roll."""
+        log = self.get_logger()
+        lo, hi = LIMITS['joint_wrist_roll']
+        for _ in range(tries):
+            if getattr(self, 'cube_yaw', None) is None:
+                return
+            L = self.tf('link_gripper_fingertip_left')[:3, 3]
+            R = self.tf('link_gripper_fingertip_right')[:3, 3]
+            cd = math.atan2(R[1] - L[1], R[0] - L[0])          # fingertip line (base xy)
+            axis = self.tf('link_wrist_roll')[:3, :3] @ [0, 0, 1]
+            s = 1.0 if axis[2] > 0 else -1.0                    # + roll = CCW from above?
+            d = (self.cube_yaw - cd + math.pi / 4) % (math.pi / 2) - math.pi / 4
+            log.info(f'fingers {math.degrees(d):+.1f} deg off the cube faces')
+            if abs(d) < math.radians(tol_deg):
+                return
+            roll = self.joint('joint_wrist_roll') + s * d
+            if not lo <= roll <= hi:
+                roll -= math.copysign(math.pi / 2, roll)
+            self.move_arm({'joint_wrist_roll': roll})
+            time.sleep(0.4)
+            again = self.recheck_cube(self.cube, timeout=3.0)   # re-measure the yaw
+            if again is None:
+                return
+            self.cube = again
+
     def run(self):
         super().run()                              # ends 8 cm above the cube, gripper open
         a = self.args
@@ -56,6 +87,7 @@ class CubePick(CubeApproach):
 
         log = self.get_logger()
         self.move_arm({'joint_gripper_finger_left': a.open})
+        self.align_fingers()                       # fingers flat on the cube faces
 
         # descend: put the grasp center grasp_depth below the top face
         time.sleep(0.3)

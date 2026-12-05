@@ -19,12 +19,12 @@ Procedure:
   cube large and clearly visible in the head view (--head-pan / --head-tilt).
   If the cube is not visible in a stage, the script waits there until it is.
 
-The DRIVE BASE NEVER MOVES: every command goes through move_arm(), which only accepts
-the joints in ALLOWED_JOINTS and refuses anything else (translate/rotate_mobile_base).
-Because the arm can only reach along one line, the sideways (across-the-arm) offset is
-corrected with wrist_yaw, which swings the grasp center around the yaw axis. That only
-covers a few cm (printed at start as "yaw reach"); place the cube within that of the
-arm's line.
+Arm commands go through move_arm(), which only accepts the joints in ALLOWED_JOINTS and
+refuses base joints. The arm can only reach along one line, so the sideways
+(across-the-arm) offset is corrected by shift_base(): a small forward/back translation of
+the drive base (the arm sticks out of the robot's side), capped at --max-base (6 cm),
+never a rotation, followed by a fresh camera measurement. --no-base disables it, leaving
+only wrist_yaw (a few cm of reach, printed at start as "yaw reach").
 
 All positions go through TF into base_link, so no camera-to-arm sign calibration is
 needed. With --use-head, the head camera is stopped before the wrist camera starts (one
@@ -51,6 +51,8 @@ from std_srvs.srv import Trigger
 
 import hello_helpers.hello_misc as hm
 
+import position_cache
+
 # cube_contour parses sys.argv when imported; hide our flags from it.
 _argv, sys.argv = sys.argv, sys.argv[:1]
 import cube_contour as cc   # noqa: E402  (sticker detector)
@@ -69,6 +71,26 @@ LIMITS = {'joint_lift': (0.15, 1.09), 'wrist_extension': (0.0, 0.50),
           'joint_wrist_yaw': (-1.75, 4.0), 'joint_wrist_roll': (-3.135, 3.135),
           'joint_wrist_pitch': (-1.57, 0.5),
           'joint_head_pan': (-3.9, 1.5), 'joint_head_tilt': (-1.53, 0.79)}
+
+# Wrist camera mounting correction (wrist_cam_calib.py): T_base_cam_true = TF @ this.
+WRIST_OPTICAL = 'gripper_camera_color_optical_frame'
+WRIST_CORR_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               'config', 'wrist_camera_correction.json')
+_wrist_corr = None
+
+
+def wrist_correction():
+    """4x4 correction of the wrist camera pose (identity if never calibrated)."""
+    global _wrist_corr
+    if _wrist_corr is None:
+        try:
+            import json
+            with open(WRIST_CORR_PATH) as fh:
+                _wrist_corr = np.array(json.load(fh)['T_corr'], float)
+        except (OSError, KeyError, ValueError):
+            _wrist_corr = np.eye(4)
+    return _wrist_corr
+
 
 # Per-camera settings. params = (canny lo, canny hi, min area, max area) for cube_contour.
 HEAD = dict(
@@ -108,6 +130,15 @@ def build_parser(description=None):
                    help='stickers the detector must really see to trust a detection')
     p.add_argument('--confirm', type=int, default=3,
                    help='consistent detections averaged per stage')
+    p.add_argument('--no-wrist-corr', dest='use_wrist_corr', action='store_false',
+                   help='ignore config/wrist_camera_correction.json')
+    p.add_argument('--no-base', dest='use_base', action='store_false',
+                   help='never move the drive base (default: small forward/back base moves '
+                        'correct the sideways offset the arm cannot reach)')
+    p.add_argument('--max-base', type=float, default=0.06,
+                   help='largest single base translation allowed (m)')
+    p.add_argument('--no-cache', dest='use_cache', action='store_false',
+                   help='ignore position_cache.json (where the cube/tag were last seen)')
     p.add_argument('--no-search', dest='search', action='store_false',
                    help='do not extend the arm to look for the cube; just wait for it')
     p.add_argument('--search-step', type=float, default=0.05,
@@ -205,6 +236,48 @@ class CubeApproach(hm.HelloNode):
             return
         self.get_logger().info(f'move {text}')
         self.move_to_pose(pose, blocking=True)
+
+    def recheck_cube(self, expect, timeout=None, jump=0.015):
+        """Close-range re-measure of the cube, guarded against the grid fitter locking onto
+        the wrong center sticker (seen on the robot: ~1 sticker = 20-30 mm jumps, with a
+        bogus yaw). The cube does not move during a pick and base odometry errs < ~1 cm, so a
+        reading more than `jump` from `expect` is rejected and the previous position AND
+        yaw are kept. Returns the accepted reading, or None (no reading / rejected)."""
+        a = self.args
+        yaw0 = getattr(self, 'cube_yaw', None)
+        got = self.find_cube(WRIST, stop=False, timeout=timeout or a.refine_timeout)
+        if got is None or expect is None:
+            return got
+        d = float(np.linalg.norm(np.asarray(got[:2]) - np.asarray(expect[:2])))
+        if d > jump:
+            self.get_logger().warn(f'ignoring a cube reading {d * 1000:.0f} mm from the current '
+                                   f'estimate (grid fit on the wrong sticker?)')
+            self.cube_yaw = yaw0
+            return None
+        return got
+
+    def shift_base(self, dx, why=''):
+        """Translate the drive base dx metres along its forward axis (base_link x). The arm
+        sticks out of the robot's side, so this moves the gripper sideways across the arm's
+        line - the one direction the arm itself cannot reach. This is the ONLY base motion in
+        these scripts: translation only (never rotation), capped at --max-base, off with
+        --no-base. Returns the distance actually commanded (0 if none)."""
+        a, log = self.args, self.get_logger()
+        if not getattr(a, 'use_base', False) or abs(dx) < 0.004:
+            return 0.0
+        if abs(dx) > a.max_base:
+            log.warn(f'base correction {dx * 1000:+.0f} mm is over the {a.max_base * 1000:.0f} mm '
+                     f'cap; moving the cap and re-measuring')
+            dx = math.copysign(a.max_base, dx)
+        if getattr(self, 'runstopped', False):
+            raise RuntimeError('run-stopped; not moving the base')
+        log.info(f'base: {"forward" if dx > 0 else "back"} {abs(dx) * 1000:.0f} mm'
+                 + (f' ({why})' if why else ''))
+        if a.dry_run:
+            return dx
+        self.move_to_pose({'translate_mobile_base': float(dx)}, blocking=True)
+        time.sleep(0.5)                            # let TF / odometry settle
+        return dx
 
     def joint(self, name):
         js = self.joint_state
@@ -338,8 +411,9 @@ class CubeApproach(hm.HelloNode):
         def to_cam(px, py):
             return np.array([(px - cx) * z / fx, (py - cy) * z / fy, z, 1.0])
 
-        T, _ = hm.get_p1_to_p2_matrix(info.header.frame_id, 'base_link', self.tf2_buffer)
-        if T is None:
+        try:
+            T = self.tf(info.header.frame_id)      # includes the wrist camera correction
+        except RuntimeError:
             return None, view, grid, 'no TF'
         p = (T @ to_cam(u, v))[:3]
         if not (-0.2 < p[2] < 1.3 and np.linalg.norm(p[:2]) < 1.5):
@@ -357,7 +431,8 @@ class CubeApproach(hm.HelloNode):
         # keep the frame + camera pose so callers can sample the cube's colors later
         self.last_shot = dict(frame=frame, K=np.array(info.k).reshape(3, 3), T=T,
                               cam=cam['label'], pitch_px=pitch, depth=msgs.get('depth'),
-                              depth_info=msgs.get('depth_info'))
+                              depth_info=msgs.get('depth_info'), grid=grid,
+                              t=time.time())
         return p, view, grid, f'{kind}, {how} z={z:.2f} m'
 
     def find_cube(self, cam, stop=True, timeout=None):
@@ -440,11 +515,18 @@ class CubeApproach(hm.HelloNode):
         if not a.search or a.dry_run:
             return self.find_cube(WRIST, stop=False)
         lo, hi = LIMITS['wrist_extension']
+        cached = position_cache.get('cube_ext') if a.use_cache else None
+        if cached is not None and abs(cached - self.joint('wrist_extension')) > 0.01:
+            log.info(f'looking first where the cube was last time (arm extension {cached:.2f} m)')
+            self.move_arm({'wrist_extension': float(np.clip(cached, lo, hi))})
+            time.sleep(0.3)
         ext = self.joint('wrist_extension')
         direction = 1.0
         while rclpy.ok():
             cube = self.find_cube(WRIST, stop=False, timeout=a.search_look)
             if cube is not None:
+                if a.use_cache:          # where the camera spots it from: next run looks here
+                    position_cache.update(cube_ext=self.joint('wrist_extension'), cube_xyz=cube)
                 return cube
             nxt = ext + direction * a.search_step
             if not lo <= nxt <= hi:                # hit a limit: sweep the other way
@@ -461,6 +543,8 @@ class CubeApproach(hm.HelloNode):
         T, _ = hm.get_p1_to_p2_matrix(frame, 'base_link', self.tf2_buffer, timeout_s=1.0)
         if T is None:
             raise RuntimeError(f'no TF from {frame} to base_link')
+        if frame == WRIST_OPTICAL and getattr(self.args, 'use_wrist_corr', True):
+            T = T @ wrist_correction()             # wrist_cam_calib.py's mounting fix
         return T
 
     def arm_geometry(self):
@@ -585,7 +669,7 @@ class CubeApproach(hm.HelloNode):
 
         time.sleep(0.5)                            # let the arm settle before looking again
         first = cube
-        cube = self.find_cube(WRIST, timeout=a.refine_timeout)
+        cube = self.recheck_cube(first)           # keep the camera on; guard bad fits
         if cube is None:
             # Over the cube the wrist camera (mounted beside the gripper) can't see it;
             # the base never moved, so the first base_link estimate is still valid.
@@ -594,6 +678,29 @@ class CubeApproach(hm.HelloNode):
             cube = first
         self.cube = cube                           # top-face center, base_link (for picking)
         self.execute(self.plan(cube, a.clearance), 'fine (wrist camera)')
+
+        # Center the gripper on the cube's middle (the top-middle stickers) from the close
+        # view: re-measure, then fix along the arm (extension) and across it (drive base,
+        # forward/back), until within 3 mm in both directions.
+        for _ in range(3):
+            if a.dry_run:
+                break
+            time.sleep(0.3)
+            again = self.recheck_cube(cube)
+            if again is not None:
+                cube = again
+            G = self.tf('link_grasp_center')[:3, 3]
+            err = cube[:2] - G[:2]
+            # done: within 3 mm, or the across part is under the base's 4 mm deadband
+            # (nothing more could move) and along is within 3 mm
+            if np.linalg.norm(err) < 0.003 or (abs(err[0]) < 0.0045 and abs(err[1]) < 0.003):
+                self.get_logger().info(f'gripper centered on the cube: {err[0] * 1000:+.0f} / '
+                                       f'{err[1] * 1000:+.0f} mm')
+                break
+            dx = self.shift_base(float(err[0]), 'center the gripper over the cube')
+            cube = cube - [dx, 0.0, 0.0]          # base_link moved with the base
+            self.execute(self.plan(cube, a.clearance), 'center over the cube')
+            self.cube = cube
 
         if a.dry_run:
             self.get_logger().info('dry run done (nothing moved)')

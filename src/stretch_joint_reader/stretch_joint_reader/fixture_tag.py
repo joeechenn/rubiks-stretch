@@ -19,6 +19,7 @@ import numpy as np
 
 TAG_DICT = cv2.aruco.DICT_4X4_1000
 TAG_ID = 957
+TABLE_TAG_ID = 75      # fixed reference tag on the table, beside the fixture
 
 
 def detect_tag(bgr, tag_id=TAG_ID):
@@ -72,7 +73,7 @@ def tag_pose(corners, shot):
     return center, yaw, side
 
 
-def find_fixture(node, timeout=6.0, shots=3):
+def find_fixture(node, timeout=6.0, shots=3, tag_id=TAG_ID):
     """Look for the tag with the wrist camera (already pointed down near the fixture).
 
     node: a CubeApproach (camera helpers + TF). Averages a few detections.
@@ -89,7 +90,7 @@ def find_fixture(node, timeout=6.0, shots=3):
             continue
         info = msgs['info']
         bgr = node.to_bgr(msgs['color'])
-        corners = detect_tag(bgr)
+        corners = detect_tag(bgr, tag_id)
         if corners is None:
             continue
         shot = dict(K=np.array(info.k).reshape(3, 3), T=node.tf(info.header.frame_id),
@@ -104,6 +105,135 @@ def find_fixture(node, timeout=6.0, shots=3):
     yaw = math.atan2(np.sin(y4).mean(), np.cos(y4).mean()) / 4
     side = float(np.median([f[2] for f in found]))
     return center, yaw, side
+
+
+# ---------- gripper markers: which way the fingers (and so the held cube) really point ----------
+GRIP_DICT = cv2.aruco.DICT_6X6_250
+last_marker_note = ''          # why the last fingertip-marker measurement was (not) used
+FINGER_LINKS = ('link_aruco_fingertip_left', 'link_aruco_fingertip_right')
+
+
+def _rz(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+
+
+def finger_marker_yaw(bgr, K, T_cam, finger_tf, side_m=0.02):
+    """Yaw (rad, about vertical) of the fingertip marker(s) the wrist camera sees, relative to
+    where TF puts them: measured = TF rotated by this yaw. Works with ONE marker (one of the
+    two fingertip markers is missing on this robot). Returns (yaw, [(id, link)]) or (None, []).
+
+    The marker's rotation comes from solvePnP (rotation does not depend on the marker size,
+    so side_m need not be exact). The marker frame's in-plane axes may be labelled differently
+    from the URDF link, so the 90-degree relabelling (and a flip) closest to TF is used.
+    """
+    global last_marker_note
+    det = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(GRIP_DICT),
+                                  cv2.aruco.DetectorParameters())
+    corners, ids, _ = det.detectMarkers(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY))
+    if ids is None:
+        last_marker_note = 'no 6x6 marker in the image'
+        return None, []
+    notes = []
+    h = side_m / 2
+    obj = np.array([[-h, h, 0], [h, h, 0], [h, -h, 0], [-h, -h, 0]], np.float32)
+    Tinv = np.linalg.inv(T_cam)
+    yaws, used = [], []
+    for c, i in zip(corners, ids.ravel()):
+        c = c.reshape(4, 2)
+        px = c.mean(axis=0)
+        # which fingertip: the one whose TF position projects nearest
+        best = None
+        for link, T in finger_tf.items():
+            q = Tinv @ np.r_[T[:3, 3], 1.0]
+            if q[2] <= 0.01:
+                continue
+            u = np.array([K[0, 0] * q[0] / q[2] + K[0, 2], K[1, 1] * q[1] / q[2] + K[1, 2]])
+            d = float(np.linalg.norm(u - px))
+            if best is None or d < best[0]:
+                best = (d, link)
+        if best is None or best[0] > 220:
+            notes.append(f'id {int(i)} is {best[0] if best else -1:.0f} px from any fingertip')
+            continue
+        ok, rvec, _ = cv2.solvePnP(obj, c.astype(np.float32), K, None,
+                                   flags=cv2.SOLVEPNP_IPPE_SQUARE)
+        if not ok:
+            continue
+        R_meas = T_cam[:3, :3] @ cv2.Rodrigues(rvec)[0]
+        R_tf = finger_tf[best[1]][:3, :3]
+        cands = []
+        for flip in (np.eye(3), np.diag([1.0, -1.0, -1.0])):
+            for k in range(4):
+                D = R_meas @ (R_tf @ flip @ _rz(k * math.pi / 2)).T
+                ang = math.acos(float(np.clip((np.trace(D) - 1) / 2, -1, 1)))
+                cands.append((ang, math.atan2(D[1, 0], D[0, 0])))
+        ang, yaw = min(cands)
+        if ang < math.radians(30):                 # labelling matched; else not trusted
+            yaws.append(yaw)
+            used.append((int(i), best[1]))
+            notes.append(f'id {int(i)}: {math.degrees(ang):.0f} deg from TF, {best[0]:.0f} px')
+        else:
+            notes.append(f'id {int(i)} rotated {math.degrees(ang):.0f} deg from TF (not trusted)')
+    last_marker_note = '; '.join(notes)
+    if not yaws:
+        return None, used
+    return float(np.median(yaws)), used
+
+
+def cube_vs_tag_yaw(node, timeout=4.0, frames=3):
+    """With the cube held (wrist straight down) and the fixture tag in view: how far (rad,
+    counter-clockwise seen from above) the held cube must turn so its faces line up with the
+    tag's edges, folded to +-45 deg.
+
+    The cube is squeezed flat between the finger pads, so its faces run along / across the
+    fingertip line. Tag and fingers are measured in the SAME wrist-camera image, so an error
+    in the wrist roll's zero (or in the camera's TF) moves both alike and cancels. The
+    fingertip marker, when visible, corrects the finger direction TF assumes.
+    Returns dict(delta, tag_yaw, finger_yaw, marker_corr, markers) or None (tag not seen).
+    """
+    from cube_approach import WRIST
+    node.start_camera(WRIST)
+    deltas, tags, fingers, corrs, used = [], [], [], [], []
+    end = time.time() + timeout
+    seq = 0
+    while time.time() < end and len(deltas) < frames:
+        msgs, seq = node.next_frame(seq, timeout=1.0)
+        if msgs is None:
+            continue
+        info = msgs['info']
+        bgr = node.to_bgr(msgs['color'])
+        corners = detect_tag(bgr)
+        if corners is None:
+            continue
+        K = np.array(info.k).reshape(3, 3)
+        T_cam = node.tf(info.header.frame_id)
+        pose = tag_pose(corners, dict(K=K, T=T_cam, depth=msgs.get('depth'),
+                                      depth_info=msgs.get('depth_info')))
+        if pose is None:
+            continue
+        finger_tf = {}
+        for link in FINGER_LINKS:
+            try:
+                finger_tf[link] = node.tf(link)
+            except Exception:
+                pass
+        corr, u = finger_marker_yaw(bgr, K, T_cam, finger_tf)
+        L = node.tf('link_gripper_fingertip_left')[:3, 3]
+        R = node.tf('link_gripper_fingertip_right')[:3, 3]
+        finger = math.atan2(R[1] - L[1], R[0] - L[0]) + (corr or 0.0)
+        d = (pose[1] - finger + math.pi / 4) % (math.pi / 2) - math.pi / 4
+        deltas.append(d)
+        tags.append(pose[1])
+        fingers.append(finger)
+        if corr is not None:
+            corrs.append(corr)
+            used += [x for x in u if x not in used]
+    if not deltas:
+        return None
+    y4 = np.array(deltas) * 4
+    delta = math.atan2(np.sin(y4).mean(), np.cos(y4).mean()) / 4
+    return dict(delta=delta, tag_yaw=float(np.median(tags)), finger_yaw=float(np.median(fingers)),
+                marker_corr=float(np.median(corrs)) if corrs else None, markers=used)
 
 
 def look_for_fixture(node, expected_xy=None, log=None):
