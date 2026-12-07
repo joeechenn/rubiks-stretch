@@ -418,7 +418,9 @@ class CubeMoves(CubeTumble):
         """TWIST: grip the top layer (fixture holds the rest), turn it q quarter turns
         clockwise seen from above, release. Cube stays on the fixture."""
         a, log = self.args, self.get_logger()
-        turns = [q * math.pi / 2] if q != 2 else [math.pi, -math.pi]
+        slack = math.radians(getattr(a, 'twist_slack', 0.0))    # loose fixture: over-turn
+        turns = ([q * math.pi / 2 + math.copysign(slack, q)] if q != 2
+                 else [math.pi + slack, -(math.pi + slack)])
         for t in turns:
             try:
                 roll0, twist = self.aligned_roll(t)
@@ -497,9 +499,10 @@ class CubeMoves(CubeTumble):
 
     def refresh_fixture(self):
         """Re-find the tag (the cube is held, so it is uncovered): seat xy, height, yaw."""
-        pose = fixture_tag.look_for_fixture(self, self.spot, self.get_logger())
+        pose = fixture_tag.look_for_fixture(self, self.spot, self.get_logger(),
+                                            tag_id=getattr(self, 'seat_tag_id', None))
         if pose is None:
-            self.get_logger().warn('fixture tag not found; keeping the previous seat')
+            self.get_logger().warn('seat tag not found; keeping the previous seat')
             return
         c, self.tag_yaw, _ = pose
         self.spot, self.table_z = c[:2].copy(), float(c[2])

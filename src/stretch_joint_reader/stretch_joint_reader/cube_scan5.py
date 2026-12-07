@@ -16,6 +16,9 @@ cube. Faces are visited cheapest-next-first.
 Live page: http://localhost:8765 (camera view, the unfolded cube filling in face by face,
 the inferred D face, the final state with a copy button, log). It stays up after the scan
 until Ctrl+C.
+Scan station: by default the cube is first carried from the fixture onto tag 957 (flat on
+the table in front of the fixture); all tips / set-downs / reads happen there, and at the end
+it goes back into the fixture. --no-scan-tag scans in the fixture instead.
 Output: the 54-letter URFDLB facelet string (log, and cube_dataset/scan_<time>/state.txt).
 The cube is left wherever the last set-up put it (its orientation is logged).
 Only lift, arm, wrist, gripper move, plus the small forward/back base corrections.
@@ -29,6 +32,7 @@ import cv2
 import numpy as np
 import rclpy
 
+import fixture_tag
 from cube_approach import CubeApproach
 from cube_map import (HALF_M, OPPOSITE_COLOR, cube_is_valid, cube_pose, face_axes,
                       facelet_string, infer_bottom, load_head_correction, pick_front)
@@ -107,6 +111,49 @@ class CubeScan5(CubeMoves):
         j = (k + 1) % 3
         self.cube_yaw = math.atan2(R[1, j], R[0, j])
 
+    def find_tag_along_arm(self, tag_id, label):
+        """Holding the cube: step the arm out until the wrist camera sees tag `tag_id`."""
+        log = self.get_logger()
+        self.move_arm({'joint_lift': self.args.show_lift})
+        for ext in np.arange(0.05, 0.501, 0.07):
+            self.move_arm({'wrist_extension': float(ext)})
+            self.settle(0.5)
+            pose = fixture_tag.find_fixture(self, timeout=2.5, tag_id=tag_id)
+            if pose is not None:
+                log.info(f'{label}: tag {tag_id} at ({pose[0][0]:+.3f}, {pose[0][1]:+.3f}, '
+                         f'{pose[0][2]:+.3f}) m (arm {ext:.2f} m)')
+                return pose
+        return None
+
+    def go_to_station(self):
+        """Move the cube from the fixture onto the scan tag (957, flat on the table): every
+        tip and set-down then happens on the open table, not down in the fixture."""
+        log = self.get_logger()
+        self.fixture_spot, self.fixture_z = self.spot.copy(), self.table_z
+        self.pick('to the scan tag')
+        pose = self.find_tag_along_arm(fixture_tag.SCAN_TAG_ID, 'scan station')
+        if pose is None:
+            log.warn('scan tag 957 not found; scanning in the fixture instead')
+            self.place_held('back in the fixture')
+            self.fixture_spot = None
+            return
+        c, self.tag_yaw, _ = pose
+        self.spot, self.table_z = c[:2].copy(), float(c[2])
+        self.seat_tag_id = fixture_tag.SCAN_TAG_ID
+        self.ui.log('scanning on tag 957 beside the fixture')
+        self.place_held('onto the scan tag')
+
+    def back_to_fixture(self):
+        """Carry the cube from the scan tag back into the fixture (where it was picked)."""
+        log = self.get_logger()
+        self.ui.step('place', 'putting the cube back in the fixture')
+        self.look('back to fixture')
+        self.pick('back to fixture')
+        self.seat_tag_id = None                    # fixture tag (hidden under the cube)
+        self.spot, self.table_z = self.fixture_spot.copy(), self.fixture_z
+        self.place_held('into the fixture')
+        log.info('cube is back in the fixture: ' + self.describe(self.rest[:3, :3]))
+
     def plan_cost(self, face):
         steps, _ = plan_reorient(self.rest[:3, :3], self.axes, face, self.tip_rotation())
         return sum(TIP_COST if s[0] == 'tip' else SPIN_COST.get(s[1], 0) for s in steps)
@@ -172,6 +219,8 @@ class CubeScan5(CubeMoves):
         self.ui.step('show', 'reading faces from above (U R F L B)')
         try:
             self.look('start')
+            if a.scan_tag:
+                self.go_to_station()
             colors['U'] = self.read_face('U', 'face 1/5')
             while len(colors) < 5:
                 todo = [f for f in 'RFLB' if f not in colors]
@@ -190,6 +239,15 @@ class CubeScan5(CubeMoves):
             self.ui.set(error=f'scan stopped: {e}')
             return
         self.move_arm({'joint_lift': a.show_lift})
+        if a.scan_tag and getattr(self, 'fixture_spot', None) is not None:
+            try:
+                self.back_to_fixture()
+            except Exception as e:
+                log.error(f'could not put the cube back in the fixture: {e}')
+                if self.holding:
+                    self.move_arm({'joint_lift': a.show_lift})
+                    self.put_down(self.spot, self.table_z)
+                    self.holding = False
 
         self.ui.step('classify', 'naming faces from the centers, inferring D')
         labels, centers = labels_from_colors(colors)
@@ -225,10 +283,14 @@ class CubeScan5(CubeMoves):
 
 
 def parse_args():
+    scan_tag = '--no-scan-tag' not in sys.argv
+    if not scan_tag:
+        sys.argv.remove('--no-scan-tag')
     if '--moves' not in sys.argv:
         sys.argv += ['--moves', 'U']                     # unused; satisfies cube_moves' parser
     a = moves_args()
     a.head_check = False
+    a.scan_tag = scan_tag        # scan on tag 957 beside the fixture (--no-scan-tag: in it)
     return a
 
 

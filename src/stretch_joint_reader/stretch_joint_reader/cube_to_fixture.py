@@ -229,9 +229,24 @@ class CubeToFixture(CubeTumble):
                 break
             log.info(f'fixture tag not in view at extension {ext:.2f} m')
         if pose is None:
-            raise RuntimeError('fixture tag not found anywhere along the arm')
-        c, tag_yaw, side = pose
-        c = self.debias(c)
+            # A deep fixture hides its tag from the angled views; the one straight-down view
+            # is blocked by the held cube. If the cube came out of the fixture (picked near
+            # where the tag was last seen), the pick spot IS the seat: use it.
+            pick = np.asarray(self.T_bc0[:3, 3], float)            # cube center at the pick
+            last = position_cache.get('tag_xyz')
+            near = last is not None and np.linalg.norm(pick[:2] - np.asarray(last[:2])) < 0.05
+            if not near:
+                raise RuntimeError('fixture tag not found anywhere along the arm')
+            log.warn('fixture tag hidden while holding the cube; placing back where it was '
+                     'picked (it came out of the fixture)')
+            c = np.r_[pick[:2], pick[2] - HALF_M]
+            tag_yaw = math.atan2(self.T_bc0[1, 0], self.T_bc0[0, 0])
+            side = 0.0
+            self.move_arm({'wrist_extension': float(self.grasp_pose['wrist_extension'])})
+            self.settle(0.5)
+        else:
+            c, tag_yaw, side = pose
+            c = self.debias(c)
         self.table_z = float(c[2])
         log.info(f'fixture tag at ({c[0]:+.3f}, {c[1]:+.3f}, {c[2]:+.3f}) m, '
                  f'yaw {math.degrees(tag_yaw):+.1f} deg, side {side * 1000:.0f} mm')

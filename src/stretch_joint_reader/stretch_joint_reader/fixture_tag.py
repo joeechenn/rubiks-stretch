@@ -20,10 +20,42 @@ import numpy as np
 TAG_DICT = cv2.aruco.DICT_4X4_1000
 TAG_ID = 957
 TABLE_TAG_ID = 75      # fixed reference tag on the table, beside the fixture
+SCAN_TAG_ID = 957      # flat tag on the table in front of the fixture: the scan station
+SIDE_TAG_ID = 0        # on the fixture's side, facing the head camera (head_align only)
 
 
-def detect_tag(bgr, tag_id=TAG_ID):
-    """(4, 2) pixel corners of the fixture tag, or None."""
+def not_seat_tags():
+    """Tag IDs that are never the fixture seat tag (table, station, fixture side tag)."""
+    ids = {TABLE_TAG_ID, SCAN_TAG_ID, SIDE_TAG_ID}
+    try:
+        import position_cache
+        cal = position_cache.get('side_cal')
+        if isinstance(cal, dict) and 'tag_id' in cal:
+            ids.add(int(cal['tag_id']))
+    except Exception:
+        pass
+    return ids
+
+
+def fixture_tag_id():
+    """The fixture tag's ID: the one last auto-detected (position_cache 'tag_id'), else 957."""
+    try:
+        import position_cache
+        return int(position_cache.get('tag_id', TAG_ID))
+    except Exception:
+        return TAG_ID
+
+
+def detect_tag(bgr, tag_id=None):
+    """(4, 2) pixel corners of the fixture tag, or None.
+
+    tag_id None = the fixture tag. If that ID is not in view but exactly one other 4x4 tag
+    is (not the table tag), that one is taken as the (new) fixture tag and its ID saved,
+    so a replacement tag works without code changes. Its size does not matter (the
+    position comes from depth)."""
+    auto = tag_id is None
+    if auto:
+        tag_id = fixture_tag_id()
     det = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(TAG_DICT),
                                   cv2.aruco.DetectorParameters())
     corners, ids, _ = det.detectMarkers(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY))
@@ -31,6 +63,19 @@ def detect_tag(bgr, tag_id=TAG_ID):
         return None
     for c, i in zip(corners, ids.ravel()):
         if int(i) == tag_id:
+            return c.reshape(4, 2)
+    if auto:
+        others = [(c, int(i)) for c, i in zip(corners, ids.ravel())
+                  if int(i) not in not_seat_tags()]
+        if len(others) == 1:
+            c, i = others[0]
+            try:
+                import position_cache
+                position_cache.update(tag_id=i)
+                print(f'[fixture_tag] using 4x4 tag ID {i} as the fixture tag (was {tag_id})',
+                      flush=True)
+            except Exception:
+                pass
             return c.reshape(4, 2)
     return None
 
@@ -73,7 +118,7 @@ def tag_pose(corners, shot):
     return center, yaw, side
 
 
-def find_fixture(node, timeout=6.0, shots=3, tag_id=TAG_ID):
+def find_fixture(node, timeout=6.0, shots=3, tag_id=None):
     """Look for the tag with the wrist camera (already pointed down near the fixture).
 
     node: a CubeApproach (camera helpers + TF). Averages a few detections.
@@ -236,12 +281,12 @@ def cube_vs_tag_yaw(node, timeout=4.0, frames=3):
                 marker_corr=float(np.median(corrs)) if corrs else None, markers=used)
 
 
-def look_for_fixture(node, expected_xy=None, log=None):
+def look_for_fixture(node, expected_xy=None, log=None, tag_id=None):
     """Find the fixture tag while holding the cube (the cube hides the middle of the
     view): try the current pose, then retract / extend the arm 12 cm so the fixture
     comes into view beside the cube. Restores the extension. Returns pose or None."""
     ext0 = node.joint('wrist_extension')
-    pose = find_fixture(node, timeout=3.0)
+    pose = find_fixture(node, timeout=3.0, tag_id=tag_id)
     for step in (-0.12, 0.12):
         if pose is not None:
             break
@@ -250,7 +295,7 @@ def look_for_fixture(node, expected_xy=None, log=None):
             continue
         node.move_arm({'wrist_extension': ext})
         node.settle(0.5)
-        pose = find_fixture(node, timeout=4.0)
+        pose = find_fixture(node, timeout=4.0, tag_id=tag_id)
     if abs(node.joint('wrist_extension') - ext0) > 0.005:
         node.move_arm({'wrist_extension': ext0})
         node.settle(0.3)

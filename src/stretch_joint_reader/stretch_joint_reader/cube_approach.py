@@ -220,7 +220,9 @@ class CubeApproach(hm.HelloNode):
         self.lock = threading.Lock()
         self.msgs = {}
         self.seq = 0
-        self.subs = []
+        self.subs = []              # kept for callers that test it; see cam_subs
+        self.cam_subs = {}          # camera label -> its subscriptions (never destroyed)
+        self.active_cam = None
         self.camera_procs = []
 
     # ---------- safe motion (the only way this script moves the robot) ----------
@@ -234,8 +236,14 @@ class CubeApproach(hm.HelloNode):
         if self.args.dry_run:
             self.get_logger().info(f'[dry-run] would move {text}')
             return
+        # A run-stopped robot ignores commands; carrying on would resume mid-move the
+        # moment the run-stop is released. Stop the script instead.
+        if getattr(getattr(self, 'mode', None), 'data', '') == 'runstopped':
+            raise RuntimeError(f'robot is run-stopped; not sending {text}')
         self.get_logger().info(f'move {text}')
         self.move_to_pose(pose, blocking=True)
+        if getattr(getattr(self, 'mode', None), 'data', '') == 'runstopped':
+            raise RuntimeError(f'robot was run-stopped during {text}')
 
     def recheck_cube(self, expect, timeout=None, jump=0.015):
         """Close-range re-measure of the cube, guarded against the grid fitter locking onto
@@ -307,21 +315,31 @@ class CubeApproach(hm.HelloNode):
                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                     start_new_session=True)   # own group: kill node with it
             self.camera_procs.append((cam['label'], proc))
+        # Subscriptions are created once per camera and never destroyed: destroying one
+        # from this thread while the executor spins in another crashes the spin thread
+        # (rclpy handle race), which then hangs every blocking move. Frames from the
+        # camera that is not active are ignored instead.
         with self.lock:
             self.msgs = {}
-        if self.subs:                              # already listening (camera kept on)
-            return
-        for key in ('color', 'info', 'depth', 'depth_info'):
-            if cam.get(key):
-                mtype = CameraInfo if key in ('info', 'depth_info') else Image
-                self.subs.append(self.create_subscription(
-                    mtype, cam[key], lambda m, k=key: self.on_msg(k, m),
-                    qos_profile_sensor_data))
+            self.active_cam = cam['label']
+        if cam['label'] not in self.cam_subs:
+            subs = []
+            for key in ('color', 'info', 'depth', 'depth_info'):
+                if cam.get(key):
+                    mtype = CameraInfo if key in ('info', 'depth_info') else Image
+                    subs.append(self.create_subscription(
+                        mtype, cam[key],
+                        lambda m, k=key, c=cam['label']: self.on_msg(k, m, c),
+                        qos_profile_sensor_data))
+            self.cam_subs[cam['label']] = subs
+        self.subs = self.cam_subs[cam['label']]
 
     def stop_camera(self, label=None):
-        """Unsubscribe; stop camera processes we launched (all, or the one named)."""
-        for s in self.subs:
-            self.destroy_subscription(s)
+        """Stop listening (frames are ignored until start_camera); stop camera processes we
+        launched (all, or the one named; label 'none' stops none)."""
+        with self.lock:
+            self.active_cam = None
+            self.msgs = {}
         self.subs = []
         keep = []
         for name, proc in self.camera_procs:
@@ -340,8 +358,10 @@ class CubeApproach(hm.HelloNode):
                 pass
         self.camera_procs = keep
 
-    def on_msg(self, key, msg):
+    def on_msg(self, key, msg, cam=None):
         with self.lock:
+            if cam is not None and cam != self.active_cam:
+                return
             self.msgs[key] = msg
             if key == 'color':
                 self.seq += 1
@@ -485,9 +505,6 @@ class CubeApproach(hm.HelloNode):
             raise KeyboardInterrupt
         finally:
             if stop:
-                for s in self.subs:
-                    self.destroy_subscription(s)
-                self.subs = []
                 self.stop_camera(cam['label'])
 
     def show(self, view, text, color, grid=None):

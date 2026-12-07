@@ -558,6 +558,9 @@ def parse_args():
                    help='address for the web UI (default: this computer only)')
     p.add_argument('--grasp-depth', type=float, default=0.0095,
                    help='grasp-center depth below the cube top face (m)')
+    p.add_argument('--twist-slack', type=float, default=0.0,
+                   help='extra top-layer turn (deg) for a loose fixture: the whole cube turns '
+                        'this much before its lower layers catch on the wall')
     p.add_argument('--open', type=float, default=0.5, help='gripper open (finger rad)')
     p.add_argument('--close', type=float, default=-0.15, help='gripper close (finger rad)')
     p.add_argument('--show-lift', type=float, default=1.09,

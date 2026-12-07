@@ -66,12 +66,21 @@ def main():
         # 1. place view: same lift / extension / wrist as cube_to_fixture's tag search
         node.move_arm({'joint_lift': a.place_lift})
         node.move_arm({'joint_wrist_yaw': 0.0, 'joint_wrist_pitch': -1.57,
-                       'joint_wrist_roll': 0.0, 'joint_gripper_finger_left': -0.15})
-        node.move_arm({'wrist_extension': float(place_ext)})
-        time.sleep(0.8)
-        A = average_pose(node)
+                       'joint_wrist_roll': 0.0})
+        node.move_arm({'joint_gripper_finger_left': 0.5})   # on its own: combined, it was skipped
+        A = None
+        for ext in [float(place_ext)] + [e for e in np.arange(0.05, 0.501, 0.07)
+                                         if abs(e - place_ext) > 0.03]:
+            node.move_arm({'wrist_extension': float(ext)})
+            time.sleep(0.8)
+            A = average_pose(node)
+            if A is not None:
+                place_ext = float(ext)
+                position_cache.update(tag_ext=place_ext, tag_xyz=A[0])
+                break
+            log.info(f'no tag in view at extension {ext:.2f} m')
         if A is None:
-            log.error(f'no tag in view at extension {place_ext:.2f} m (is the fixture empty?)')
+            log.error('no fixture tag anywhere along the arm (is the fixture empty?)')
             return
         log.info(f'place view (ext {place_ext:.2f} m): tag at ({A[0][0]:+.4f}, {A[0][1]:+.4f}) m')
 
@@ -89,12 +98,23 @@ def main():
                      f'({delta * 1000:+.0f} mm along the arm)')
             if abs(delta) < 0.004:
                 break
-            node.move_arm({'wrist_extension': node.joint('wrist_extension') + delta})
-            time.sleep(0.8)
-            B2 = average_pose(node)
+            ext_ok = node.joint('wrist_extension')
+            step = delta
+            B2 = None
+            for _ in range(3):                        # tag hidden by the gripper: back off
+                node.move_arm({'wrist_extension': ext_ok + step})
+                time.sleep(0.8)
+                B2 = average_pose(node)
+                if B2 is not None:
+                    break
+                step /= 2
+                log.info(f'tag hidden there; trying {step * 1000:+.0f} mm from the last view')
             if B2 is None:
-                log.error('lost the tag while centering it')
-                return
+                node.move_arm({'wrist_extension': ext_ok})
+                time.sleep(0.8)
+                log.warn(f'could not get the tag closer than {off * 1000:.0f} mm to the image '
+                         f'center; using that view')
+                break
             B = B2
         log.info(f'straight down: tag at ({B[0][0]:+.4f}, {B[0][1]:+.4f}) m')
 

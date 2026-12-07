@@ -139,7 +139,9 @@ class CubeTopMoves(CubeTwist):
     def turn_top(self, q, label):
         """Grip the top layer and roll it q quarter turns clockwise seen from above."""
         a, log = self.args, self.get_logger()
-        turns = [q * math.pi / 2] if q != 2 else [math.pi, -math.pi]
+        slack = math.radians(getattr(a, 'twist_slack', 0.0))   # loose fixture: over-turn
+        turns = ([q * math.pi / 2 + math.copysign(slack, q)] if q != 2
+                 else [math.pi + slack, -(math.pi + slack)])
         for t in turns:
             try:
                 roll0, twist = self.aligned_roll(t)
