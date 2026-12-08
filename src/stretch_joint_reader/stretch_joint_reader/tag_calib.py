@@ -16,6 +16,7 @@ Usage (driver running, run-stop released, CUBE OFF THE FIXTURE; only lift/arm/wr
 never the base):
     python3 tag_calib.py                 # place view at the cached tag extension (0.33 m)
     python3 tag_calib.py --place-ext 0.33
+    python3 tag_calib.py --tag-id 43     # set which tag is the fixture's, then calibrate
 """
 import math
 import sys
@@ -46,7 +47,11 @@ def main():
     p.add_argument('--place-ext', type=float, default=None,
                    help='arm extension for the place view (default: cached tag_ext or 0.33)')
     p.add_argument('--place-lift', type=float, default=1.09, help='lift for both views (m)')
+    p.add_argument('--tag-id', type=int, default=None,
+                   help='the fixture tag\'s ID (4x4); saved as the fixture tag before measuring')
     a = p.parse_args()
+    if a.tag_id is not None:
+        fixture_tag.set_fixture_tag_id(a.tag_id)
     a.gui = False
     a.use_base = False                            # calibration never moves the base
     node = CubeApproach(a)

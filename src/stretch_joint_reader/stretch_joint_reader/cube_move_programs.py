@@ -8,6 +8,7 @@ Usage (driver running, run-stop released, cube in the fixture, tag 957 on the ta
     python3 cube_move_programs.py --list                             # the 24 programs
     python3 cube_move_programs.py --check-layout     # find both tags, report the layout, stop
     python3 cube_move_programs.py --calib-head       # calibrate the fixture's side tag (once)
+    python3 cube_move_programs.py --grab             # grip the cube, lift 10 cm, keep holding
 
 Positions are named from the robot, with the cube in the fixture:
     U top, D bottom, F facing the robot (toward the mast), B facing out along the arm,
@@ -375,6 +376,18 @@ class CubeMovePrograms(CubeMoves):
             log.warn('the TF tip rotation differs from the model (outward face up); '
                      'check the programs on the robot with one move first')
         tips = sum(len(PROGRAMS[pos]) for _, pos in steps)
+        if a.grab_only:                                 # grip, lift, stop holding the cube
+            if a.dry_run:
+                log.info('[dry-run] would grip the cube and lift it 10 cm')
+                return
+            lo, hi = LIMITS['joint_wrist_roll']
+            rolls = camera_safe_rolls(self.tip_ready_roll(), 0, self.roll_sense(), lo, hi)
+            if rolls is None:
+                raise RuntimeError('no wrist roll keeps the camera on top')
+            self.grip_at(rolls[0], 'grab', raise_m=0.10)
+            log.info('holding the cube 10 cm above the fixture, wrist roll '
+                     f'{self.joint("joint_wrist_roll"):+.3f} (camera on top); not releasing')
+            return
         if a.calib_head:
             if a.dry_run:
                 log.info('[dry-run] would grip the seated cube and calibrate the side tag')
@@ -439,7 +452,7 @@ def main():
                 for suf, q in TURNS.items():
                     print(f'  {pos + suf:4s}: {program_text(pos, q, layout)}')
         return 0
-    flags = {f: f in sys.argv for f in ('--check-layout', '--calib-head')}
+    flags = {f: f in sys.argv for f in ('--check-layout', '--calib-head', '--grab')}
     for f, on in flags.items():
         if on:
             sys.argv.remove(f)
@@ -448,6 +461,7 @@ def main():
     args = moves_args()
     args.check_layout = flags['--check-layout']
     args.calib_head = flags['--calib-head']
+    args.grab_only = flags['--grab']
     node = CubeMovePrograms(args)
     try:
         node.run()

@@ -46,37 +46,42 @@ def fixture_tag_id():
         return TAG_ID
 
 
-def detect_tag(bgr, tag_id=None):
-    """(4, 2) pixel corners of the fixture tag, or None.
+def set_fixture_tag_id(i):
+    import position_cache
+    position_cache.update(tag_id=int(i))
 
-    tag_id None = the fixture tag. If that ID is not in view but exactly one other 4x4 tag
-    is (not the table tag), that one is taken as the (new) fixture tag and its ID saved,
-    so a replacement tag works without code changes. Its size does not matter (the
-    position comes from depth)."""
-    auto = tag_id is None
-    if auto:
-        tag_id = fixture_tag_id()
+
+def detect_all_tags(bgr):
+    """{id: (4, 2) corners} for every 4x4 tag in view."""
     det = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(TAG_DICT),
                                   cv2.aruco.DetectorParameters())
     corners, ids, _ = det.detectMarkers(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY))
-    if ids is None:
-        return None
-    for c, i in zip(corners, ids.ravel()):
-        if int(i) == tag_id:
-            return c.reshape(4, 2)
-    if auto:
-        others = [(c, int(i)) for c, i in zip(corners, ids.ravel())
-                  if int(i) not in not_seat_tags()]
-        if len(others) == 1:
-            c, i = others[0]
-            try:
-                import position_cache
-                position_cache.update(tag_id=i)
-                print(f'[fixture_tag] using 4x4 tag ID {i} as the fixture tag (was {tag_id})',
-                      flush=True)
-            except Exception:
-                pass
-            return c.reshape(4, 2)
+    return {} if ids is None else {int(i): c.reshape(4, 2) for c, i in zip(corners, ids.ravel())}
+
+
+def detect_tag(bgr, tag_id=None):
+    """(4, 2) pixel corners of the fixture tag, or None.
+
+    tag_id None = the fixture tag (cached ID, set with tag_calib.py --tag-id). Its size
+    does not matter (the position comes from depth)."""
+    if tag_id is None:
+        tag_id = fixture_tag_id()
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    det = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(TAG_DICT),
+                                  cv2.aruco.DetectorParameters())
+    # full size first, then 2x: a tag down in the fixture is small from the search height
+    for scale in (1.0, 2.0):
+        img = gray if scale == 1.0 else cv2.resize(gray, None, fx=scale, fy=scale,
+                                                    interpolation=cv2.INTER_CUBIC)
+        corners, ids, _ = det.detectMarkers(img)
+        if ids is None:
+            continue
+        for c, i in zip(corners, ids.ravel()):
+            if int(i) == tag_id:
+                return c.reshape(4, 2) / scale
+    # (An unknown tag used to be adopted as the new fixture tag here. Misreads and the
+    # other tags in view kept overwriting the cached ID - 968, 441 - so the fixture tag ID
+    # now only changes when set on purpose: set_fixture_tag_id() / tag_calib.py --tag-id.)
     return None
 
 

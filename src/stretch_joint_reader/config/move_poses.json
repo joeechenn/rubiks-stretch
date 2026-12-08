@@ -1,0 +1,31 @@
+{
+ "tip": [
+  {
+   "name": "start",
+   "joints": {
+    "joint_lift": 1.0669349983225274,
+    "wrist_extension": 0.45217611268678354,
+    "joint_wrist_yaw": -0.0,
+    "joint_wrist_pitch": -1.5661943844312396,
+    "joint_wrist_roll": 0.04908738521234052,
+    "joint_head_pan": -0.0015339807878856412,
+    "joint_head_tilt": -0.0046019423636569235,
+    "joint_gripper_finger_left": -0.13181181129140915
+   },
+   "saved": "2026-12-08 11:23:36"
+  },
+  {
+   "name": "pitch-up",
+   "joints": {
+    "joint_lift": 0.6187899308516583,
+    "wrist_extension": 1.0773755407706653e-05,
+    "joint_wrist_yaw": -0.0,
+    "joint_wrist_pitch": 0.13499030933393644,
+    "joint_wrist_roll": 0.04908738521234052,
+    "joint_head_pan": -0.0015339807878856412,
+    "joint_head_tilt": -0.0046019423636569235
+   },
+   "saved": "2026-12-08 11:29:01"
+  }
+ ]
+}

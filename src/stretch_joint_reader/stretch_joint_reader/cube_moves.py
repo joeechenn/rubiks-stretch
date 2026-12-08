@@ -420,7 +420,7 @@ class CubeMoves(CubeTumble):
         a, log = self.args, self.get_logger()
         slack = math.radians(getattr(a, 'twist_slack', 0.0))    # loose fixture: over-turn
         turns = ([q * math.pi / 2 + math.copysign(slack, q)] if q != 2
-                 else [math.pi + slack, -(math.pi + slack)])
+                 else [-(math.pi + slack), math.pi + slack])   # 180: the other way first
         for t in turns:
             try:
                 roll0, twist = self.aligned_roll(t)
@@ -440,9 +440,20 @@ class CubeMoves(CubeTumble):
         self.lift_to_grasp_center_z(top - a.twist_depth)
         self.move_arm({'joint_gripper_finger_left': a.close})
         self.settle(1.0)
+        press = getattr(a, 'twist_press', 0.0)
+        if press > 0:
+            # closing on the top layer can lift the cube a little out of the fixture, so the
+            # fixture no longer holds both lower layers: push it back down before turning
+            self.move_arm({'joint_lift': self.joint('joint_lift') - press})
+            self.settle(0.4)
         log.info(f'{label}: turning the top layer {math.degrees(t):+.0f} deg (seen from above)')
         self.move_arm({'joint_wrist_roll': roll0 + twist})
         self.settle(0.5)
+        if press > 0:
+            # back up to the grip height before opening: pressed down, the opening fingers
+            # would hit the fixture's walls
+            self.move_arm({'joint_lift': self.joint('joint_lift') + press})
+            self.settle(0.3)
         self.move_arm({'joint_gripper_finger_left': a.open})
         self.settle(0.8)
         self.lift_to_grasp_center_z(top + a.clearance)

@@ -7,7 +7,7 @@ ANTHROPIC_API_KEY / ANTHROPIC_WORKSPACE_ID from ~/.bashrc are set):
     python3 cube_scan_vlm.py                      # full scan, live page on :8765
     python3 cube_scan_vlm.py --regrip always      # always regrip to see the finger-covered stickers
     python3 cube_scan_vlm.py --orient none        # don't assume the white-up / red-left orientation
-    python3 cube_scan_vlm.py --bottom-ext 0.45    # arm extension(s) to try for the bottom view
+    python3 cube_scan_vlm.py --bottom-ext 0.40,0.48  # extension(s) to try for the bottom view (default 0.48)
     python3 cube_scan_vlm.py --no-bottom          # infer the bottom face only (don't show it)
     python3 cube_scan_vlm.py --dry-run            # only the top face (nothing moves after the look)
 
@@ -638,7 +638,7 @@ class CubeScanVLM(CubeMap):
 
 
 def main():
-    own = {'--regrip': 'auto', '--orient': ','.join(DEFAULT_ORIENT), '--bottom-ext': '0.30,0.40,0.48'}
+    own = {'--regrip': 'auto', '--orient': ','.join(DEFAULT_ORIENT), '--bottom-ext': '0.48'}
     for k in own:
         if k in sys.argv:
             i = sys.argv.index(k)
